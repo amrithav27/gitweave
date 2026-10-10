@@ -1,0 +1,25 @@
+[project]
+name = "gitweave"
+version = "0.1.0"
+description = "A Decentralized Peer-to-Peer Git Collaboration and Replication System"
+requires-python = ">=3.12"
+dependencies = ["cryptography"]
+
+[project.scripts]
+gw = "gitweave.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["gitweave*"]
+
+[tool.setuptools.package-data]
+"gitweave.web" = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>gitweave node</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <h1>gitweave</h1>
+      <p class="subtitle">Peer-to-peer Git replication with signed refs and gossip</p>
+      <div class="pills">
+        <span id="node-state" class="pill">checking node…</span>
+        <span id="alias" class="pill muted"></span>
+        <button id="sync" class="pill action" type="button">Sync now</button>
+      </div>
+    </header>
+
+    <section>
+      <h2>This peer</h2>
+      <pre class="code" id="did">…</pre>
+      <dl class="facts" id="facts"></dl>
+    </section>
+
+    <section>
+      <h2>Repositories</h2>
+      <p class="note">The canonical branch is computed from the delegates' signed heads; nobody writes it directly.</p>
+      <div id="repos"></div>
+      <form id="follow-form" class="inline-form">
+        <input id="follow-rid" placeholder="rad:z…" autocomplete="off" spellcheck="false">
+        <button class="pill action" type="submit">Follow</button>
+      </form>
+      <p id="form-msg" class="note"></p>
+    </section>
+
+    <section>
+      <h2>Peers</h2>
+      <table>
+        <thead><tr><th>Peer</th><th>Address</th><th>Last seen</th><th>Follows</th></tr></thead>
+        <tbody id="peers"></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Recent syncs</h2>
+      <table>
+        <thead><tr><th>Time</th><th>Repository</th><th>From</th><th class="num">Bytes in</th><th class="num">Bytes out</th><th class="num">Duration</th><th>Result</th></tr></thead>
+        <tbody id="events"></tbody>
+      </table>
+    </section>
+
+    <footer>Refreshes every 3 seconds. Served locally by <code>gw web</code>.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
