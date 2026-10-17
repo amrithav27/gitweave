@@ -34,8 +34,13 @@ def init_repo(profile: Profile, workdir: Path, name: str, description: str = "",
               branch: str = "main", delegates=(), threshold: int = 1) -> str:
     """Create a repo from an existing working copy whose `branch` has commits."""
     ident = profile.identity()
+    if not (workdir / ".git").exists():
+        raise ValueError(f"{workdir} is not a git repository. Create one first:\n"
+                         f"  git init -b {branch} {workdir} && cd {workdir} && "
+                         f"git add . && git commit -m init")
     if not gitutil.rev_parse(workdir, f"refs/heads/{branch}"):
-        raise ValueError(f"{workdir} has no commits on '{branch}'")
+        raise ValueError(f"{workdir} has no commits on '{branch}'. Commit something first, "
+                         f"or pass --branch <name>")
     doc = IdentityDoc(name, description, branch, list(delegates) or [ident.did], threshold)
     rid = rid_from_blob_oid(gitutil.hash_object(None, doc.to_bytes(), write=False))
     storage = Storage(profile.storage_dir)
