@@ -11,6 +11,7 @@ from pathlib import Path
 
 from . import canonical, sigrefs, workcopy
 from .config import Profile, Seed
+from .gitutil import GitError
 from .gossip import node as gnode
 from .policy import Policy
 from .replication.fetch import Fetcher, sync_with_peer
@@ -246,7 +247,11 @@ def main(argv=None):
     p = Profile(a.home)
     if a.fn is not cmd_id_init and not p.exists():
         sys.exit(f"no identity at {p.home}; run `gw id init` first")
-    a.fn(p, a)
+    try:
+        a.fn(p, a)
+    except (ValueError, LookupError, FileExistsError, FileNotFoundError, GitError) as e:
+        # Expected user-facing failures: one line, no traceback.
+        sys.exit(f"error: {e}")
 
 
 if __name__ == "__main__":
