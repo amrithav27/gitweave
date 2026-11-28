@@ -103,6 +103,19 @@ def has_object(repo, oid: str) -> bool:
     return git_ok(repo, "cat-file", "-e", oid)
 
 
+def check_connectivity(repo, oids: list[str]):
+    """Verify every commit, tree, and blob reachable from `oids` is present."""
+    if not oids:
+        return
+    proc = subprocess.run(
+        ["git", "-C", str(repo), "rev-list", "--objects", *oids],
+        stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+    )
+    if proc.returncode != 0:
+        raise GitError(f"connectivity check failed ({proc.returncode}): "
+                       f"{proc.stderr.decode(errors='replace').strip()}")
+
+
 def for_each_ref(repo, prefix: str = "refs/") -> dict[str, str]:
     out = git(repo, "for-each-ref", "--format=%(objectname) %(refname)", prefix)
     refs = {}

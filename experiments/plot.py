@@ -77,6 +77,8 @@ def exp2():
         return
     cols = ["full_initial_bytes", "incremental_bytes", "full_after_bytes",
             "incremental_s", "full_after_s"]
+    if "plain_clone_bytes" in df.columns:
+        cols += ["plain_clone_bytes", "plain_clone_s"]
     s = summarize(df, ["history", "k"], cols)
     s.to_csv(RESULTS / "summary_exp2.csv", index=False)
     fig, axes = plt.subplots(1, 2, figsize=(9, 3.4), sharey=True)
@@ -153,16 +155,27 @@ def exp4():
     plt.close(fig)
 
 
-def exp5():
-    df = load("exp5_security")
+def exp7():
+    df = load("exp7_security")
     if df is None:
         return
-    s = summarize(df, ["attack"], ["rejected", "intact", "seconds", "bytes"])
-    s.to_csv(RESULTS / "summary_exp5.csv", index=False)
-    order = ["forged", "tampered", "rollback", "non_maintainer"]
-    labels = ["Forged\nsig", "Tampered\nrefs", "Rollback\nrecord", "Non-\nmaintainer"]
+    cols = ["rejected", "intact", "seconds", "bytes"]
+    if "fsck_ok" in df.columns:
+        cols.append("fsck_ok")
+    s = summarize(df, ["attack"], cols)
+    s.to_csv(RESULTS / "summary_exp7.csv", index=False)
+    order = ["forged", "tampered", "rollback", "non_maintainer", "gossip_replay", "truncated_pack"]
+    label_map = {
+        "forged": "Forged\nsig",
+        "tampered": "Tampered\nrefs",
+        "rollback": "Rollback\nrecord",
+        "non_maintainer": "Non-\nmaintainer",
+        "gossip_replay": "Gossip\nreplay",
+        "truncated_pack": "Truncated\npack",
+    }
     s = s.set_index("attack").reindex([a for a in order if a in set(s["attack"])]).reset_index()
-    fig, axes = plt.subplots(1, 2, figsize=(9, 3.4))
+    labels = [label_map.get(a, a) for a in s["attack"]]
+    fig, axes = plt.subplots(1, 2, figsize=(10.5, 3.4))
     xs = range(len(s))
     w = 0.36
     axes[0].bar([i - w / 2 for i in xs], s["rejected_mean"] * 100, w, color=C[0], label="rejected (%)")
@@ -177,8 +190,8 @@ def exp5():
     axes[1].set_ylabel("milliseconds")
     axes[1].set_title(f"Verification & rejection time (n={int(s['n_runs'].iloc[0])})", loc="left", color=INK)
     for ax in axes:
-        ax.set_xticks(list(xs), labels[:len(s)])
-    fig.savefig(FIGS / "exp5_security.png")
+        ax.set_xticks(list(xs), labels)
+    fig.savefig(FIGS / "exp7_security.png")
     plt.close(fig)
 
 
@@ -210,9 +223,67 @@ def exp6():
     plt.close(fig)
 
 
+def exp8():
+    df = load("exp8_overhead")
+    if df is None:
+        return
+    cols = ["refs_blob_bytes", "sig_bytes", "git_objects_bytes", "sign_ms", "publish_ms", "verify_ms"]
+    s = summarize(df, ["n_refs"], cols).sort_values("n_refs")
+    s.to_csv(RESULTS / "summary_exp8.csv", index=False)
+    fig, axes = plt.subplots(1, 2, figsize=(9, 3.4))
+    axes[0].errorbar(s["n_refs"], s["git_objects_bytes_mean"] / 1024,
+                     yerr=s["git_objects_bytes_std"] / 1024, color=C[0], marker="o", capsize=3,
+                     label="total Git objects")
+    axes[0].errorbar(s["n_refs"], s["refs_blob_bytes_mean"] / 1024,
+                     yerr=s["refs_blob_bytes_std"] / 1024, color=C[2], marker="s", capsize=3,
+                     label="refs blob")
+    axes[0].set_xlabel("signed refs count")
+    axes[0].set_ylabel("KiB")
+    axes[0].set_title("Sigrefs record size", loc="left", color=INK)
+    axes[0].legend()
+
+    axes[1].errorbar(s["n_refs"], s["publish_ms_mean"], yerr=s["publish_ms_std"],
+                     color=C[0], marker="o", capsize=3, label="publish (sign + Git)")
+    axes[1].errorbar(s["n_refs"], s["verify_ms_mean"], yerr=s["verify_ms_std"],
+                     color=C[1], marker="s", capsize=3, label="verify (Git + Ed25519)")
+    axes[1].set_xlabel("signed refs count")
+    axes[1].set_ylabel("milliseconds")
+    axes[1].set_title(f"Sigrefs publish & verify time (n={int(s['n_runs'].iloc[0])})", loc="left", color=INK)
+    axes[1].legend()
+    fig.savefig(FIGS / "exp8_overhead.png")
+    plt.close(fig)
+
+
+def exp3_tail():
+    df = load("exp3_arrivals")
+    if df is None:
+        return
+    df["config"] = [series_label(m, f) for m, f in zip(df["mode"], df["fanout"])]
+    s = df.groupby(["config", "n", "via"])["arrival_s"].agg(["count", "mean", "max"]).reset_index()
+    s.to_csv(RESULTS / "summary_exp3_tail.csv", index=False)
+
+    n_val = int(df["n"].max())
+    sub = df[df["n"] == n_val]
+    fig, ax = plt.subplots(figsize=(5.5, 3.4))
+    for j, cfg in enumerate(sorted(sub["config"].unique(), key=lambda c: (c[0] != "s", c))):
+        vals = sorted(sub[sub["config"] == cfg]["arrival_s"])
+        ys = [(i + 1) / len(vals) * 100 for i in range(len(vals))]
+        ax.step(vals, ys, where="post", color=C[j % 3], label=cfg)
+    ae = float(sub["antientropy_s"].iloc[0])
+    ax.axvline(ae, color=MUTED, linewidth=1, linestyle="--")
+    ax.annotate(f"anti-entropy ({ae:g} s)", (ae, 10), xytext=(4, 0),
+                textcoords="offset points", color=MUTED, fontsize=8)
+    ax.set_xlabel("arrival time (seconds)")
+    ax.set_ylabel("followers converged (%)")
+    ax.set_title(f"Per-peer arrival CDF (N = {n_val})", loc="left", color=INK)
+    ax.legend()
+    fig.savefig(FIGS / "exp3_tail.png")
+    plt.close(fig)
+
+
 def main():
     FIGS.mkdir(exist_ok=True)
-    for f in (exp1, exp2, exp3, exp4, exp5, exp6):
+    for f in (exp1, exp2, exp3, exp3_tail, exp4, exp6, exp7, exp8):
         f()
     print("wrote", sorted(p.name for p in FIGS.glob("*.png")))
 

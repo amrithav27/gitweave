@@ -64,38 +64,49 @@ echo "Git:    $(git --version)"
 rm -f results/exp1_divergence.csv \
       results/exp2_incremental.csv \
       results/exp3_gossip_scaling.csv \
+      results/exp3_arrivals.csv \
       results/exp4_antientropy.csv \
-      results/exp5_security.csv \
-      results/exp6_multinode.csv
+      results/exp6_multinode.csv \
+      results/exp7_security.csv \
+      results/exp8_overhead.csv \
+      results/exp_resources.csv
 
 echo ""
-echo "[1/7] Running exp1_divergence (disjoint + conflict)..."
+echo "[1/9] Running exp1_divergence (disjoint + conflict)..."
 "$PYTHON" -m experiments.exp1_divergence
 "$PYTHON" -m experiments.exp1_divergence --conflict
 
 echo ""
-echo "[2/7] Running exp2_incremental..."
+echo "[2/9] Running exp2_incremental..."
 "$PYTHON" -m experiments.exp2_incremental
 
 echo ""
-echo "[3/7] Running exp3_gossip_scaling (N = 4, 8, 16, 32, 64)..."
+echo "[3/9] Running exp3_gossip_scaling (N = 4, 8, 16, 32, 64)..."
 "$PYTHON" -m experiments.exp3_gossip_scaling
 
 echo ""
-echo "[4/7] Running exp4_antientropy..."
+echo "[4/9] Running exp4_antientropy..."
 "$PYTHON" -m experiments.exp4_antientropy
 
 echo ""
-echo "[5/7] Running exp5_security..."
-"$PYTHON" -m experiments.exp5_security
-
-echo ""
-echo "[6/7] Running exp6_multinode across 4 nodes (disjoint + conflict)..."
+echo "[5/9] Running exp6_multinode across 4 nodes (disjoint + conflict)..."
 srun --nodes=4 --ntasks=4 --ntasks-per-node=1 "$PYTHON" -m experiments.exp6_multinode
 srun --nodes=4 --ntasks=4 --ntasks-per-node=1 "$PYTHON" -m experiments.exp6_multinode --conflict
 
 echo ""
-echo "[7/7] Generating summaries and figures..."
+echo "[6/9] Running exp7_security..."
+"$PYTHON" -m experiments.exp7_security
+
+echo ""
+echo "[7/9] Running exp8_overhead..."
+"$PYTHON" -m experiments.exp8_overhead
+
+echo ""
+echo "[8/9] Running exp_resources..."
+"$PYTHON" -m experiments.exp_resources
+
+echo ""
+echo "[9/9] Generating summaries and figures..."
 "$PYTHON" -m experiments.plot
 
 echo ""

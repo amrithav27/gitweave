@@ -1,6 +1,6 @@
 # gitweave — Software Requirements Specification
 
-The single spec for the project (it replaces the earlier "PeerGit" draft; there is no second copy). Where that draft and the code disagreed, the choice is recorded in §10 and design.md D31–D35. Status in §10–§11 was updated on 2026-11-28 against the current repository (RCE SLURM runs + `pytest`: 30 passed).
+The single spec for the project. Where that draft and the code disagreed, the choice is recorded in [design.md](design.md) D31–D35. Implementation status is tracked in [Status.md](Status.md).
 
 ## 0. Purpose, scope, actors
 
@@ -100,11 +100,10 @@ Actors: **delegate** (listed in the identity doc; its heads decide the canonical
 - **R-EXP-2 (Must) Incremental vs full.** Bytes for a fresh clone vs fetching *k* new commits, across repo sizes. Expected: incremental bytes scale with *k*, not with history.
 - **R-EXP-3 (Should) Gossip vs seed-only.** Convergence time and gossip overhead vs number of peers (4, 8, 16, 32, 64 run) and fanout.
 - **R-EXP-4 (Should) Anti-entropy recovery.** Drop a fraction of announcements; measure time until all peers converge via anti-entropy alone.
-- **R-EXP-7 (Should) Security matrix.** One table: each attack (tampered refs, forged signer, rolled-back record, tampered / replayed gossip message, non-delegate canonical update, truncated pack) against the result (rejected, refs unchanged, `git fsck` clean). Covered for forged, tampered, rollback, and non-delegate updates by `exp5_security.py`.
-- **R-EXP-8 (Should) Overhead.** Sigrefs record size and sign / verify time per update.
 - **R-EXP-5 (Must)** Repeat each configuration over multiple seeds (≥ 5) and report mean ± spread. A single run is not reported as a result.
 - **R-EXP-6 (Should) Multi-node run.** Repeat R-EXP-1 across 4 separate SLURM cluster nodes (`exp6_multinode.py`) over a real network.
-
+- **R-EXP-7 (Should) Security matrix.** One table: each attack (tampered refs, forged signer, rolled-back record, tampered / replayed gossip message, non-delegate canonical update, truncated pack) against the result (rejected, refs unchanged, `git fsck` clean) (`exp7_security.py`).
+- **R-EXP-8 (Should) Overhead.** Sigrefs record size and sign / verify time per update (`exp8_overhead.py`).
 Limitation to state up front: R-EXP-1..5 run on one node over localhost, so their times reflect protocol work, not network latency. R-EXP-6 covers 4 cluster nodes over a LAN link, which is still not a WAN. `tc netem` delay could be added if root is available.
 
 ## 4. Concept → where it shows up
@@ -183,70 +182,6 @@ Targets are what the project is held to. "Status" is in §10.
 | Anti-entropy | announcements dropped, anti-entropy repairs | `test_gossip`, `exp4_antientropy` | all peers converge |
 | Performance | bytes and time vs history, k, peers, fanout | `exp2`, `exp3` | see §10 NFR-1..3 |
 
-Adversarial cases with **no test yet**: replayed gossip message (old timestamp), truncated pack, `git fsck` after a rejected fetch. (Non-delegate update rejection is covered by `exp5_security.py`.) These are the remaining R-EXP-7 gaps.
+All §9 adversarial cases are covered by tests (`test_sigrefs`, `test_replication`, `test_gossip`) and `exp7_security.py`.
 
-## 10. Cross-reference to the earlier draft, and status
-
-Status values: **Done** (implemented and exercised by a test or experiment), **Partial**, **Gap** (not implemented / not run), **Changed** (the draft was replaced, see the decision). Read from source and from the test run; test assertions were read only for `test_replication.py` and the head of `test_canonical.py`, the rest by test name.
-
-### Functional
-
-| Draft | gitweave | Status | Note |
-|---|---|---|---|
-| FR-1 keypair, peer ID | R-ID-1..3 | Done | Peer ID is `did:key`, not a fingerprint (D1). |
-| FR-2 signed identity doc | R-ID-4 | Changed | The doc is not itself signed; RID = hash of the initial doc binds its content (D31). |
-| FR-3 signed manifest with sequence number | R-NS-2 | Changed | Sigrefs commit chain, parent = previous record; no sequence number (D7, D24). |
-| FR-4 seeds + peer exchange | R-DISC-1..2 | Done | `test_three_nodes_converge_and_peer_exchange`. |
-| FR-5 digest announcements to seeds + bounded neighbours | R-GOS-1,2 | Done | Refs announcement `{rid, {nid: sigrefs oid}}` to *fanout* followers. |
-| FR-6 follow list | R-POL-1..2 | Done | Per-repo, scope `all` or `delegates`. Not per-peer-only. |
-| FR-7 reject bad signature / unknown signer / non-increasing seq | R-ID-3, R-REP-5, R-GOS-2 | Partial | Signature and rollback rejections tested. Gossip replay is dropped by the per-sender timestamp rule in `Node._is_new` but has no test. |
-| FR-8 Git-native transfer | R-REP-1,3 | Done | `test_clone_then_incremental`, exp2. |
-| FR-9 per-peer namespaces | R-NS-1 | Changed | `refs/namespaces/<nid>/…`, not `refs/peers/<id>/…` (D6). |
-| FR-10 post-fetch verification | R-NS-4 | Partial | Signature, descent and presence of every signed oid are checked in `fetch.promote`. No explicit `git fsck` or connectivity call of our own. |
-| FR-11 canonical from delegates only | R-CAN-1..3 | Done | `canonical.delegate_heads` reads delegates only. No test with a non-delegate namespace present. |
-| FR-12 canonical advances only by fast-forward | — | Changed | Dropped as a requirement (D32). Divergence is still detected (R-CAN-4). |
-| FR-13 divergence detection, signed merge | R-CAN-4, R-CON-1..3 | Done | `test_divergence`, exp1 (clean and conflicting merge). The merge is a plain Git merge in a working copy, then `gw push` (D33). |
-| FR-14 anti-entropy | R-GOS-3 | Done | exp4. |
-| FR-15 partition simulator | R-EXP-1 | Changed | Partition = stop the node process (D30); announcement loss = `drop_rate` config. No transport wrapper. |
-| FR-16 bytes and time per sync | R-MET-1..3 | Done | Counting proxy, `events.jsonl`, CSVs. |
-| FR-17 CLI `init follow publish sync status merge` | R-CLI-1 | Changed | `id init` / `repo init`, `follow`, `push` (= publish), `sync`, `status`, plus `repo clone`, `track`, `node`, `web`. No `merge` command (D33). |
-
-### Non-functional
-
-Numbers are means over seeds 0–4 on one machine over localhost, so they are one set of five runs per cell, not a general result.
-
-| ID | Status | Evidence |
-|---|---|---|
-| NFR-1 | Done | exp2, k = 1: incremental 5.8 / 5.5 / 5.5 KB at history 10 / 100 / 500, against a fresh clone of 19 / 155 / 869 KB. At history 10, k = 50 the incremental fetch (89.5 KB) is about the same as a fresh clone (93 KB): no saving once the change is as large as the repo. |
-| NFR-2 | Partial | exp3 at 16 peers: seed-only star 0.89 s (std 0.56). Gossip, fanout 2 / 3: 16.2 s / 16.7 s, with a 10 s anti-entropy interval. One reading is that the slow tail is peers reached only by anti-entropy; per-peer arrival times were not checked for this. |
-| NFR-3 | Done | `exp3_gossip_scaling` run for 4 / 8 / 16 / 32 / 64 peers (5 seeds each). Gossip time grows slower than linear at larger N (`fanout 2`: 0.42, 8.71, 16.89, 19.86, 30.31 s; `fanout 3`: 0.26, 3.90, 10.39, 20.55, 24.21 s). |
-| NFR-4 | Done | exp4, 8 peers, fanout 3, 2 s interval: converged at every drop rate up to 100 % (t100 1.23 s at 0 %, 4.39 s at 100 %). |
-| NFR-5 | Partial | `exp5_security` verifies 100% rejection and intact repos for forged, tampered, rollback, and non-maintainer updates (5 seeds each). Remaining §9 gaps: gossip replay, truncated pack, `git fsck`. |
-| NFR-6 | Gap | No `git fsck` anywhere in code, tests or experiments. |
-| NFR-7 | Gap | Not measured. |
-| NFR-8 | Done | Run on Python 3.12.13, Git 2.43.0 only. The lower bounds (3.12, 2.40) are declared, not tested. |
-| NFR-9 | Done | One module per concern; 30 tests. |
-| NFR-10 | Done | Seeds 0–4, `results/summary_exp*.csv` hold mean and std. |
-| NFR-11 | Done | `events.jsonl` per profile. |
-| NFR-12 | Done | `cmd_repo_clone` adds the follow, fetches from seeds, checks out. |
-
-### Experiments
-
-| Draft | gitweave | Status | Note |
-|---|---|---|---|
-| E1 initial replication vs full clone | R-EXP-2 (`full_initial`) | Partial | Bytes recorded. The baseline is our own fetch into an empty repo, not a separate plain `git clone`. |
-| E2 incremental vs k | R-EXP-2 | Done | history 10 / 100 / 500, k 1 / 10 / 50. |
-| E3 divergence | R-EXP-1, `exp1_divergence` | Done | One configuration (2 followers, history 50, k = 5), with and without a text conflict. |
-| E4 gossip vs seed-only, peers 5–50, fanout | R-EXP-3, `exp3_gossip_scaling` | Done | 4 / 8 / 16 / 32 / 64 peers, fanout 2 / 3, plus seed-only (5 seeds each). |
-| E5 security matrix | R-EXP-7, `exp5_security` | Partial | Forged, tampered, rollback, and non-maintainer checks run and summarized (`results/summary_exp5.csv`); gossip replay, truncated pack, and `git fsck` not yet tested. |
-| E6 overhead | R-EXP-8 | Gap | Not measured. |
-| (extra) anti-entropy recovery | R-EXP-4, `exp4_antientropy` | Done | |
-| (extra) multi-node run | R-EXP-6, `exp6_multinode` | Done | 4-node RCE SLURM run (disjoint + conflict, 5 seeds each, `results/summary_exp6.csv`). |
-
-## 11. Open gaps, in suggested order
-
-1. Remaining adversarial tests (replayed gossip, truncated pack) and `git fsck` after sync (NFR-5, NFR-6, R-EXP-7). Small, and closes the security/integrity claim.
-2. R-EXP-8 overhead script (record size, sign / verify time). Small.
-3. Per-peer arrival times in exp3 to explain the gossip tail (NFR-2).
-4. Plain `git clone` baseline column in exp2 (E1).
-5. Idle RSS / CPU of one node (NFR-7).
+See [Status.md](Status.md) for the full requirement-by-requirement implementation status.

@@ -1,0 +1,260 @@
+==========================================
+SLURM_JOB_ID = 142746
+SLURM_NODELIST = node[01-03,06]
+SLURM_JOB_GPUS = 
+==========================================
+=========================================
+SLURM Job ID: 142746
+Node:         node01.local
+CPUs:         2
+Workdir:      /home/cs3401.04/gitweave
+Date:         Sat Nov 28 14:28:22 IST 2026
+=========================================
+Python: Python 3.12.16 (/home/cs3401.04/gitweave/.venv/bin/python3.12)
+Git:    git version 2.43.0
+
+[1/9] Running exp1_divergence (disjoint + conflict)...
+{'seed': 0, 'followers': 2, 'history': 50, 'k': 5, 'conflict': 0, 'antientropy_s': 5.0, 'conflict_auto_merged': 1, 'restart_s': 0.2476, 'detect_s': 0.893, 'detect_git_bytes': 24615, 'detect_gossip_bytes': 20839, 'merge_conv_s': 0.3997, 'merge_git_bytes': 10473, 'merge_gossip_bytes': 4884, 'ff_conv_s': 0.3303}
+{'seed': 1, 'followers': 2, 'history': 50, 'k': 5, 'conflict': 0, 'antientropy_s': 5.0, 'conflict_auto_merged': 1, 'restart_s': 0.2533, 'detect_s': 0.7983, 'detect_git_bytes': 24621, 'detect_gossip_bytes': 20839, 'merge_conv_s': 0.4066, 'merge_git_bytes': 10470, 'merge_gossip_bytes': 4383, 'ff_conv_s': 0.3395}
+{'seed': 2, 'followers': 2, 'history': 50, 'k': 5, 'conflict': 0, 'antientropy_s': 5.0, 'conflict_auto_merged': 1, 'restart_s': 0.2459, 'detect_s': 0.799, 'detect_git_bytes': 24630, 'detect_gossip_bytes': 20839, 'merge_conv_s': 0.411, 'merge_git_bytes': 10478, 'merge_gossip_bytes': 4383, 'ff_conv_s': 0.317}
+{'seed': 3, 'followers': 2, 'history': 50, 'k': 5, 'conflict': 0, 'antientropy_s': 5.0, 'conflict_auto_merged': 1, 'restart_s': 0.2534, 'detect_s': 0.8083, 'detect_git_bytes': 24618, 'detect_gossip_bytes': 20839, 'merge_conv_s': 0.407, 'merge_git_bytes': 10476, 'merge_gossip_bytes': 4383, 'ff_conv_s': 0.2977}
+{'seed': 4, 'followers': 2, 'history': 50, 'k': 5, 'conflict': 0, 'antientropy_s': 5.0, 'conflict_auto_merged': 1, 'restart_s': 0.2656, 'detect_s': 0.854, 'detect_git_bytes': 24603, 'detect_gossip_bytes': 20839, 'merge_conv_s': 0.4131, 'merge_git_bytes': 10461, 'merge_gossip_bytes': 4383, 'ff_conv_s': 0.31}
+{'seed': 0, 'followers': 2, 'history': 50, 'k': 5, 'conflict': 1, 'antientropy_s': 5.0, 'conflict_auto_merged': 0, 'restart_s': 0.2479, 'detect_s': 0.8619, 'detect_git_bytes': 25320, 'detect_gossip_bytes': 20839, 'merge_conv_s': 0.4098, 'merge_git_bytes': 10611, 'merge_gossip_bytes': 4884, 'ff_conv_s': 0.299}
+{'seed': 1, 'followers': 2, 'history': 50, 'k': 5, 'conflict': 1, 'antientropy_s': 5.0, 'conflict_auto_merged': 0, 'restart_s': 0.2541, 'detect_s': 0.7996, 'detect_git_bytes': 25326, 'detect_gossip_bytes': 20787, 'merge_conv_s': 0.4153, 'merge_git_bytes': 10608, 'merge_gossip_bytes': 4874, 'ff_conv_s': 0.3116}
+{'seed': 2, 'followers': 2, 'history': 50, 'k': 5, 'conflict': 1, 'antientropy_s': 5.0, 'conflict_auto_merged': 0, 'restart_s': 0.256, 'detect_s': 0.8265, 'detect_git_bytes': 25314, 'detect_gossip_bytes': 20839, 'merge_conv_s': 0.4166, 'merge_git_bytes': 10593, 'merge_gossip_bytes': 4383, 'ff_conv_s': 0.3144}
+{'seed': 3, 'followers': 2, 'history': 50, 'k': 5, 'conflict': 1, 'antientropy_s': 5.0, 'conflict_auto_merged': 0, 'restart_s': 0.2509, 'detect_s': 0.8073, 'detect_git_bytes': 25290, 'detect_gossip_bytes': 20787, 'merge_conv_s': 0.4081, 'merge_git_bytes': 10584, 'merge_gossip_bytes': 4374, 'ff_conv_s': 0.298}
+{'seed': 4, 'followers': 2, 'history': 50, 'k': 5, 'conflict': 1, 'antientropy_s': 5.0, 'conflict_auto_merged': 0, 'restart_s': 0.2598, 'detect_s': 0.827, 'detect_git_bytes': 25299, 'detect_gossip_bytes': 20839, 'merge_conv_s': 0.4148, 'merge_git_bytes': 10602, 'merge_gossip_bytes': 4383, 'ff_conv_s': 0.3019}
+
+[2/9] Running exp2_incremental...
+{'seed': 0, 'history': 10, 'k': 1, 'full_initial_bytes': 17496, 'full_initial_s': 0.2414, 'incremental_bytes': 6354, 'incremental_s': 0.2102, 'full_after_bytes': 19383, 'full_after_s': 0.2466, 'plain_clone_bytes': 17025, 'plain_clone_s': 0.1511}
+{'seed': 0, 'history': 10, 'k': 10, 'full_initial_bytes': 17495, 'full_initial_s': 0.2346, 'incremental_bytes': 22326, 'incremental_s': 0.2456, 'full_after_bytes': 32663, 'full_after_s': 0.2586, 'plain_clone_bytes': 30544, 'plain_clone_s': 0.1903}
+{'seed': 0, 'history': 10, 'k': 50, 'full_initial_bytes': 17495, 'full_initial_s': 0.2362, 'incremental_bytes': 91190, 'incremental_s': 0.2221, 'full_after_bytes': 93067, 'full_after_s': 0.2132, 'plain_clone_bytes': 90658, 'plain_clone_s': 0.2408}
+{'seed': 0, 'history': 100, 'k': 1, 'full_initial_bytes': 152833, 'full_initial_s': 0.2142, 'incremental_bytes': 5546, 'incremental_s': 0.2037, 'full_after_bytes': 154753, 'full_after_s': 0.2133, 'plain_clone_bytes': 152443, 'plain_clone_s': 0.347}
+{'seed': 0, 'history': 100, 'k': 10, 'full_initial_bytes': 152825, 'full_initial_s': 0.2086, 'incremental_bytes': 19672, 'incremental_s': 0.2341, 'full_after_bytes': 168154, 'full_after_s': 0.2251, 'plain_clone_bytes': 166160, 'plain_clone_s': 0.3333}
+{'seed': 0, 'history': 100, 'k': 50, 'full_initial_bytes': 152837, 'full_initial_s': 0.2109, 'incremental_bytes': 95780, 'incremental_s': 0.2397, 'full_after_bytes': 232429, 'full_after_s': 0.2341, 'plain_clone_bytes': 227089, 'plain_clone_s': 0.4137}
+{'seed': 0, 'history': 500, 'k': 1, 'full_initial_bytes': 952855, 'full_initial_s': 0.2904, 'incremental_bytes': 5542, 'incremental_s': 0.2111, 'full_after_bytes': 933200, 'full_after_s': 0.2907, 'plain_clone_bytes': 960355, 'plain_clone_s': 1.3149}
+{'seed': 0, 'history': 500, 'k': 10, 'full_initial_bytes': 1011975, 'full_initial_s': 0.2872, 'incremental_bytes': 19734, 'incremental_s': 0.2576, 'full_after_bytes': 846777, 'full_after_s': 0.3107, 'plain_clone_bytes': 1031983, 'plain_clone_s': 1.3139}
+{'seed': 0, 'history': 500, 'k': 50, 'full_initial_bytes': 972007, 'full_initial_s': 0.2832, 'incremental_bytes': 81242, 'incremental_s': 0.2737, 'full_after_bytes': 912422, 'full_after_s': 0.3105, 'plain_clone_bytes': 1042095, 'plain_clone_s': 1.4218}
+{'seed': 1, 'history': 10, 'k': 1, 'full_initial_bytes': 17422, 'full_initial_s': 0.2399, 'incremental_bytes': 6350, 'incremental_s': 0.2143, 'full_after_bytes': 19338, 'full_after_s': 0.2532, 'plain_clone_bytes': 16974, 'plain_clone_s': 0.15}
+{'seed': 1, 'history': 10, 'k': 10, 'full_initial_bytes': 17423, 'full_initial_s': 0.2381, 'incremental_bytes': 23600, 'incremental_s': 0.2602, 'full_after_bytes': 32593, 'full_after_s': 0.3078, 'plain_clone_bytes': 30456, 'plain_clone_s': 0.1586}
+{'seed': 1, 'history': 10, 'k': 50, 'full_initial_bytes': 17428, 'full_initial_s': 0.2861, 'incremental_bytes': 91185, 'incremental_s': 0.2994, 'full_after_bytes': 93003, 'full_after_s': 0.2782, 'plain_clone_bytes': 90607, 'plain_clone_s': 0.2923}
+{'seed': 1, 'history': 100, 'k': 1, 'full_initial_bytes': 152549, 'full_initial_s': 0.2611, 'incremental_bytes': 5539, 'incremental_s': 0.2609, 'full_after_bytes': 154429, 'full_after_s': 0.2664, 'plain_clone_bytes': 152165, 'plain_clone_s': 0.4323}
+{'seed': 1, 'history': 100, 'k': 10, 'full_initial_bytes': 152572, 'full_initial_s': 0.2561, 'incremental_bytes': 19687, 'incremental_s': 0.302, 'full_after_bytes': 167923, 'full_after_s': 0.2866, 'plain_clone_bytes': 166037, 'plain_clone_s': 0.4438}
+{'seed': 1, 'history': 100, 'k': 50, 'full_initial_bytes': 152559, 'full_initial_s': 0.2542, 'incremental_bytes': 109642, 'incremental_s': 0.2376, 'full_after_bytes': 231932, 'full_after_s': 0.2216, 'plain_clone_bytes': 226391, 'plain_clone_s': 0.4617}
+{'seed': 1, 'history': 500, 'k': 1, 'full_initial_bytes': 939026, 'full_initial_s': 0.2859, 'incremental_bytes': 5544, 'incremental_s': 0.2131, 'full_after_bytes': 940822, 'full_after_s': 0.2995, 'plain_clone_bytes': 933519, 'plain_clone_s': 1.1374}
+{'seed': 1, 'history': 500, 'k': 10, 'full_initial_bytes': 922246, 'full_initial_s': 0.2977, 'incremental_bytes': 19716, 'incremental_s': 0.2746, 'full_after_bytes': 920507, 'full_after_s': 0.3287, 'plain_clone_bytes': 907959, 'plain_clone_s': 1.2433}
+{'seed': 1, 'history': 500, 'k': 50, 'full_initial_bytes': 862006, 'full_initial_s': 0.3237, 'incremental_bytes': 81237, 'incremental_s': 0.3115, 'full_after_bytes': 869836, 'full_after_s': 0.3419, 'plain_clone_bytes': 924145, 'plain_clone_s': 1.6062}
+{'seed': 2, 'history': 10, 'k': 1, 'full_initial_bytes': 17471, 'full_initial_s': 0.2757, 'incremental_bytes': 6367, 'incremental_s': 0.2696, 'full_after_bytes': 19369, 'full_after_s': 0.2853, 'plain_clone_bytes': 17007, 'plain_clone_s': 0.1505}
+{'seed': 2, 'history': 10, 'k': 10, 'full_initial_bytes': 17462, 'full_initial_s': 0.2733, 'incremental_bytes': 22323, 'incremental_s': 0.3106, 'full_after_bytes': 32648, 'full_after_s': 0.3381, 'plain_clone_bytes': 30526, 'plain_clone_s': 0.1746}
+{'seed': 2, 'history': 10, 'k': 50, 'full_initial_bytes': 17468, 'full_initial_s': 0.2759, 'incremental_bytes': 88923, 'incremental_s': 0.2917, 'full_after_bytes': 93217, 'full_after_s': 0.2716, 'plain_clone_bytes': 90833, 'plain_clone_s': 0.2855}
+{'seed': 2, 'history': 100, 'k': 1, 'full_initial_bytes': 152852, 'full_initial_s': 0.2203, 'incremental_bytes': 5535, 'incremental_s': 0.2233, 'full_after_bytes': 154749, 'full_after_s': 0.2215, 'plain_clone_bytes': 152468, 'plain_clone_s': 0.3546}
+{'seed': 2, 'history': 100, 'k': 10, 'full_initial_bytes': 152869, 'full_initial_s': 0.2085, 'incremental_bytes': 19472, 'incremental_s': 0.2477, 'full_after_bytes': 168159, 'full_after_s': 0.2316, 'plain_clone_bytes': 166195, 'plain_clone_s': 0.3445}
+{'seed': 2, 'history': 100, 'k': 50, 'full_initial_bytes': 152872, 'full_initial_s': 0.2115, 'incremental_bytes': 99600, 'incremental_s': 0.2244, 'full_after_bytes': 231999, 'full_after_s': 0.2188, 'plain_clone_bytes': 226662, 'plain_clone_s': 0.4055}
+{'seed': 2, 'history': 500, 'k': 1, 'full_initial_bytes': 856458, 'full_initial_s': 0.2852, 'incremental_bytes': 5538, 'incremental_s': 0.2157, 'full_after_bytes': 841259, 'full_after_s': 0.2964, 'plain_clone_bytes': 904604, 'plain_clone_s': 1.2678}
+{'seed': 2, 'history': 500, 'k': 10, 'full_initial_bytes': 875623, 'full_initial_s': 0.2815, 'incremental_bytes': 19481, 'incremental_s': 0.2568, 'full_after_bytes': 870678, 'full_after_s': 0.3351, 'plain_clone_bytes': 873451, 'plain_clone_s': 1.1886}
+{'seed': 2, 'history': 500, 'k': 50, 'full_initial_bytes': 814435, 'full_initial_s': 0.2972, 'incremental_bytes': 81173, 'incremental_s': 0.3142, 'full_after_bytes': 870504, 'full_after_s': 0.3351, 'plain_clone_bytes': 938948, 'plain_clone_s': 1.4019}
+{'seed': 3, 'history': 10, 'k': 1, 'full_initial_bytes': 17649, 'full_initial_s': 0.283, 'incremental_bytes': 5090, 'incremental_s': 0.2811, 'full_after_bytes': 19524, 'full_after_s': 0.2965, 'plain_clone_bytes': 17168, 'plain_clone_s': 0.1543}
+{'seed': 3, 'history': 10, 'k': 10, 'full_initial_bytes': 17656, 'full_initial_s': 0.255, 'incremental_bytes': 21031, 'incremental_s': 0.2567, 'full_after_bytes': 32791, 'full_after_s': 0.2614, 'plain_clone_bytes': 30659, 'plain_clone_s': 0.1835}
+{'seed': 3, 'history': 10, 'k': 50, 'full_initial_bytes': 17651, 'full_initial_s': 0.2552, 'incremental_bytes': 91255, 'incremental_s': 0.2255, 'full_after_bytes': 93200, 'full_after_s': 0.2145, 'plain_clone_bytes': 90911, 'plain_clone_s': 0.2407}
+{'seed': 3, 'history': 100, 'k': 1, 'full_initial_bytes': 153011, 'full_initial_s': 0.2216, 'incremental_bytes': 5539, 'incremental_s': 0.2134, 'full_after_bytes': 154892, 'full_after_s': 0.2234, 'plain_clone_bytes': 152589, 'plain_clone_s': 0.3569}
+{'seed': 3, 'history': 100, 'k': 10, 'full_initial_bytes': 153014, 'full_initial_s': 0.2435, 'incremental_bytes': 19694, 'incremental_s': 0.2429, 'full_after_bytes': 168393, 'full_after_s': 0.2245, 'plain_clone_bytes': 166315, 'plain_clone_s': 0.3362}
+{'seed': 3, 'history': 100, 'k': 50, 'full_initial_bytes': 153012, 'full_initial_s': 0.216, 'incremental_bytes': 94800, 'incremental_s': 0.2306, 'full_after_bytes': 232960, 'full_after_s': 0.2227, 'plain_clone_bytes': 227321, 'plain_clone_s': 0.3736}
+{'seed': 3, 'history': 500, 'k': 1, 'full_initial_bytes': 889924, 'full_initial_s': 0.2966, 'incremental_bytes': 5539, 'incremental_s': 0.2221, 'full_after_bytes': 891856, 'full_after_s': 0.301, 'plain_clone_bytes': 883186, 'plain_clone_s': 1.1679}
+{'seed': 3, 'history': 500, 'k': 10, 'full_initial_bytes': 802988, 'full_initial_s': 0.3137, 'incremental_bytes': 19714, 'incremental_s': 0.3035, 'full_after_bytes': 818782, 'full_after_s': 0.3593, 'plain_clone_bytes': 872502, 'plain_clone_s': 1.3069}
+{'seed': 3, 'history': 500, 'k': 50, 'full_initial_bytes': 901286, 'full_initial_s': 0.2971, 'incremental_bytes': 81104, 'incremental_s': 0.2812, 'full_after_bytes': 894481, 'full_after_s': 0.3237, 'plain_clone_bytes': 985871, 'plain_clone_s': 1.4422}
+{'seed': 4, 'history': 10, 'k': 1, 'full_initial_bytes': 17551, 'full_initial_s': 0.248, 'incremental_bytes': 5095, 'incremental_s': 0.2197, 'full_after_bytes': 19424, 'full_after_s': 0.2566, 'plain_clone_bytes': 17068, 'plain_clone_s': 0.1508}
+{'seed': 4, 'history': 10, 'k': 10, 'full_initial_bytes': 17552, 'full_initial_s': 0.2491, 'incremental_bytes': 22300, 'incremental_s': 0.2577, 'full_after_bytes': 32694, 'full_after_s': 0.2648, 'plain_clone_bytes': 30559, 'plain_clone_s': 0.1922}
+{'seed': 4, 'history': 10, 'k': 50, 'full_initial_bytes': 17555, 'full_initial_s': 0.247, 'incremental_bytes': 84957, 'incremental_s': 0.2385, 'full_after_bytes': 93043, 'full_after_s': 0.2192, 'plain_clone_bytes': 90610, 'plain_clone_s': 0.2425}
+{'seed': 4, 'history': 100, 'k': 1, 'full_initial_bytes': 152750, 'full_initial_s': 0.2211, 'incremental_bytes': 5531, 'incremental_s': 0.2124, 'full_after_bytes': 154645, 'full_after_s': 0.2202, 'plain_clone_bytes': 152367, 'plain_clone_s': 0.3391}
+{'seed': 4, 'history': 100, 'k': 10, 'full_initial_bytes': 152765, 'full_initial_s': 0.2292, 'incremental_bytes': 19652, 'incremental_s': 0.2564, 'full_after_bytes': 168146, 'full_after_s': 0.2383, 'plain_clone_bytes': 165999, 'plain_clone_s': 0.3783}
+{'seed': 4, 'history': 100, 'k': 50, 'full_initial_bytes': 152751, 'full_initial_s': 0.2248, 'incremental_bytes': 100896, 'incremental_s': 0.2321, 'full_after_bytes': 231832, 'full_after_s': 0.2302, 'plain_clone_bytes': 226976, 'plain_clone_s': 0.4192}
+{'seed': 4, 'history': 500, 'k': 1, 'full_initial_bytes': 881539, 'full_initial_s': 0.3178, 'incremental_bytes': 5548, 'incremental_s': 0.2504, 'full_after_bytes': 858005, 'full_after_s': 0.3357, 'plain_clone_bytes': 896587, 'plain_clone_s': 1.1577}
+{'seed': 4, 'history': 500, 'k': 10, 'full_initial_bytes': 817744, 'full_initial_s': 0.2925, 'incremental_bytes': 19702, 'incremental_s': 0.2704, 'full_after_bytes': 815810, 'full_after_s': 0.3232, 'plain_clone_bytes': 917992, 'plain_clone_s': 1.2111}
+{'seed': 4, 'history': 500, 'k': 50, 'full_initial_bytes': 935239, 'full_initial_s': 0.2962, 'incremental_bytes': 80791, 'incremental_s': 0.2725, 'full_after_bytes': 904730, 'full_after_s': 0.3184, 'plain_clone_bytes': 1025929, 'plain_clone_s': 1.3818}
+
+[3/9] Running exp3_gossip_scaling (N = 4, 8, 16, 32, 64)...
+{'seed': 0, 'n': 4, 'mode': 'seed-only', 'fanout': 3, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.4349, 't90_s': 0.4397, 't100_s': 0.4397, 'mean_s': 0.359, 'git_bytes': 13875, 'gossip_bytes': 1179, 'fetches': 3}
+{'seed': 0, 'n': 4, 'mode': 'gossip', 'fanout': 2, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.2753, 't90_s': 0.5032, 't100_s': 0.5032, 'mean_s': 0.3507, 'git_bytes': 13860, 'gossip_bytes': 2358, 'fetches': 3}
+{'seed': 0, 'n': 4, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.3731, 't90_s': 0.3757, 't100_s': 0.3757, 'mean_s': 0.3725, 'git_bytes': 13890, 'gossip_bytes': 1179, 'fetches': 3}
+{'seed': 0, 'n': 8, 'mode': 'seed-only', 'fanout': 7, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.808, 't90_s': 0.8201, 't100_s': 0.8201, 'mean_s': 0.7353, 'git_bytes': 32389, 'gossip_bytes': 2751, 'fetches': 7}
+{'seed': 0, 'n': 8, 'mode': 'gossip', 'fanout': 2, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.8692, 't90_s': 11.4788, 't100_s': 11.4788, 'mean_s': 2.9998, 'git_bytes': 32359, 'gossip_bytes': 8758, 'fetches': 7}
+{'seed': 0, 'n': 8, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.7429, 't90_s': 1.0607, 't100_s': 1.0607, 'mean_s': 0.6263, 'git_bytes': 32368, 'gossip_bytes': 8253, 'fetches': 7}
+{'seed': 0, 'n': 16, 'mode': 'seed-only', 'fanout': 15, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 1.0368, 't90_s': 1.0605, 't100_s': 1.0613, 'mean_s': 0.9793, 'git_bytes': 69315, 'gossip_bytes': 5880, 'fetches': 15}
+{'seed': 0, 'n': 16, 'mode': 'gossip', 'fanout': 2, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 7.3599, 't90_s': 10.3359, 't100_s': 17.4728, 'mean_s': 5.9813, 'git_bytes': 69380, 'gossip_bytes': 22751, 'fetches': 15}
+{'seed': 0, 'n': 16, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.8952, 't90_s': 18.3739, 't100_s': 21.2957, 'mean_s': 4.6423, 'git_bytes': 69400, 'gossip_bytes': 30709, 'fetches': 15}
+{'seed': 0, 'n': 32, 'mode': 'seed-only', 'fanout': 31, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 1.8241, 't90_s': 1.9594, 't100_s': 1.9748, 'mean_s': 1.7852, 'git_bytes': 143406, 'gossip_bytes': 12183, 'fetches': 31}
+{'seed': 0, 'n': 32, 'mode': 'gossip', 'fanout': 2, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 8.3189, 't90_s': 27.7726, 't100_s': 33.1758, 'mean_s': 10.6873, 'git_bytes': 143282, 'gossip_bytes': 66666, 'fetches': 31}
+{'seed': 0, 'n': 32, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 4.6945, 't90_s': 13.1617, 't100_s': 19.7766, 'mean_s': 5.7123, 'git_bytes': 143344, 'gossip_bytes': 62190, 'fetches': 31}
+{'seed': 0, 'n': 64, 'mode': 'seed-only', 'fanout': 63, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 3.4674, 't90_s': 4.11, 't100_s': 4.1799, 'mean_s': 3.4008, 'git_bytes': 291186, 'gossip_bytes': 36562, 'fetches': 63}
+{'seed': 0, 'n': 64, 'mode': 'gossip', 'fanout': 2, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 10.98, 't90_s': 23.8617, 't100_s': 36.8429, 'mean_s': 13.1616, 'git_bytes': 291395, 'gossip_bytes': 145135, 'fetches': 63}
+{'seed': 0, 'n': 64, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 10.5946, 't90_s': 19.587, 't100_s': 26.8969, 'mean_s': 10.3382, 'git_bytes': 291259, 'gossip_bytes': 145502, 'fetches': 63}
+{'seed': 1, 'n': 4, 'mode': 'seed-only', 'fanout': 3, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.4437, 't90_s': 0.449, 't100_s': 0.449, 'mean_s': 0.3665, 'git_bytes': 17505, 'gossip_bytes': 1176, 'fetches': 3}
+{'seed': 1, 'n': 4, 'mode': 'gossip', 'fanout': 2, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.2427, 't90_s': 0.4591, 't100_s': 0.4591, 'mean_s': 0.314, 'git_bytes': 17511, 'gossip_bytes': 2358, 'fetches': 3}
+{'seed': 1, 'n': 4, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.2858, 't90_s': 0.2886, 't100_s': 0.2886, 'mean_s': 0.2864, 'git_bytes': 17517, 'gossip_bytes': 1179, 'fetches': 3}
+{'seed': 1, 'n': 8, 'mode': 'seed-only', 'fanout': 7, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.6667, 't90_s': 0.6724, 't100_s': 0.6724, 'mean_s': 0.5943, 'git_bytes': 40887, 'gossip_bytes': 2744, 'fetches': 7}
+{'seed': 1, 'n': 8, 'mode': 'gossip', 'fanout': 2, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.5264, 't90_s': 0.9857, 't100_s': 0.9857, 'mean_s': 0.5472, 'git_bytes': 40866, 'gossip_bytes': 5488, 'fetches': 7}
+{'seed': 1, 'n': 8, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.5429, 't90_s': 0.7914, 't100_s': 0.7914, 'mean_s': 0.4761, 'git_bytes': 40852, 'gossip_bytes': 8253, 'fetches': 7}
+{'seed': 1, 'n': 16, 'mode': 'seed-only', 'fanout': 15, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 1.0005, 't90_s': 1.0328, 't100_s': 1.0376, 'mean_s': 0.9465, 'git_bytes': 87540, 'gossip_bytes': 5895, 'fetches': 15}
+{'seed': 1, 'n': 16, 'mode': 'gossip', 'fanout': 2, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 7.0175, 't90_s': 10.5029, 't100_s': 13.974, 'mean_s': 5.1507, 'git_bytes': 87585, 'gossip_bytes': 19068, 'fetches': 15}
+{'seed': 1, 'n': 16, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.9064, 't90_s': 9.1396, 't100_s': 9.3882, 'mean_s': 3.707, 'git_bytes': 87545, 'gossip_bytes': 23790, 'fetches': 15}
+{'seed': 1, 'n': 32, 'mode': 'seed-only', 'fanout': 31, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 1.8438, 't90_s': 1.948, 't100_s': 1.9592, 'mean_s': 1.7647, 'git_bytes': 181040, 'gossip_bytes': 12183, 'fetches': 31}
+{'seed': 1, 'n': 32, 'mode': 'gossip', 'fanout': 2, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 7.5552, 't90_s': 15.4797, 't100_s': 20.8161, 'mean_s': 8.5938, 'git_bytes': 181019, 'gossip_bytes': 51072, 'fetches': 31}
+{'seed': 1, 'n': 32, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 4.5041, 't90_s': 10.154, 't100_s': 19.7017, 'mean_s': 5.3105, 'git_bytes': 180885, 'gossip_bytes': 62597, 'fetches': 31}
+{'seed': 1, 'n': 64, 'mode': 'seed-only', 'fanout': 63, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 3.6698, 't90_s': 4.1747, 't100_s': 4.2399, 'mean_s': 3.5962, 'git_bytes': 367484, 'gossip_bytes': 35748, 'fetches': 63}
+{'seed': 1, 'n': 64, 'mode': 'gossip', 'fanout': 2, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 7.6634, 't90_s': 16.2807, 't100_s': 24.618, 'mean_s': 8.6565, 'git_bytes': 367678, 'gossip_bytes': 111761, 'fetches': 63}
+{'seed': 1, 'n': 64, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 6.5203, 't90_s': 18.7742, 't100_s': 21.7075, 'mean_s': 8.3565, 'git_bytes': 367736, 'gossip_bytes': 132843, 'fetches': 63}
+{'seed': 2, 'n': 4, 'mode': 'seed-only', 'fanout': 3, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.446, 't90_s': 0.446, 't100_s': 0.446, 'mean_s': 0.3625, 'git_bytes': 17508, 'gossip_bytes': 1179, 'fetches': 3}
+{'seed': 2, 'n': 4, 'mode': 'gossip', 'fanout': 2, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.2345, 't90_s': 0.4314, 't100_s': 0.4314, 'mean_s': 0.2988, 'git_bytes': 17505, 'gossip_bytes': 2358, 'fetches': 3}
+{'seed': 2, 'n': 4, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.2718, 't90_s': 0.273, 't100_s': 0.273, 'mean_s': 0.2687, 'git_bytes': 17511, 'gossip_bytes': 1965, 'fetches': 3}
+{'seed': 2, 'n': 8, 'mode': 'seed-only', 'fanout': 7, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.6104, 't90_s': 0.625, 't100_s': 0.625, 'mean_s': 0.5477, 'git_bytes': 40859, 'gossip_bytes': 2751, 'fetches': 7}
+{'seed': 2, 'n': 8, 'mode': 'gossip', 'fanout': 2, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.5091, 't90_s': 10.5968, 't100_s': 10.5968, 'mean_s': 1.9052, 'git_bytes': 40866, 'gossip_bytes': 8736, 'fetches': 7}
+{'seed': 2, 'n': 8, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.5042, 't90_s': 8.1537, 't100_s': 8.1537, 'mean_s': 1.5317, 'git_bytes': 40843, 'gossip_bytes': 9067, 'fetches': 7}
+{'seed': 2, 'n': 16, 'mode': 'seed-only', 'fanout': 15, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 1.0355, 't90_s': 1.0512, 't100_s': 1.0562, 'mean_s': 0.9689, 'git_bytes': 87525, 'gossip_bytes': 5895, 'fetches': 15}
+{'seed': 2, 'n': 16, 'mode': 'gossip', 'fanout': 2, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 8.8045, 't90_s': 16.4914, 't100_s': 20.9122, 'mean_s': 8.5748, 'git_bytes': 87555, 'gossip_bytes': 24407, 'fetches': 15}
+{'seed': 2, 'n': 16, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.6615, 't90_s': 7.8721, 't100_s': 9.6171, 'mean_s': 2.9129, 'git_bytes': 87575, 'gossip_bytes': 24969, 'fetches': 15}
+{'seed': 2, 'n': 32, 'mode': 'seed-only', 'fanout': 31, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 1.8154, 't90_s': 1.9163, 't100_s': 1.9349, 'mean_s': 1.7606, 'git_bytes': 180916, 'gossip_bytes': 12183, 'fetches': 31}
+{'seed': 2, 'n': 32, 'mode': 'gossip', 'fanout': 2, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 5.72, 't90_s': 13.2789, 't100_s': 18.6097, 'mean_s': 6.0165, 'git_bytes': 181071, 'gossip_bytes': 48758, 'fetches': 31}
+{'seed': 2, 'n': 32, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 4.0405, 't90_s': 9.9392, 't100_s': 10.9573, 'mean_s': 4.185, 'git_bytes': 180947, 'gossip_bytes': 49980, 'fetches': 31}
+{'seed': 2, 'n': 64, 'mode': 'seed-only', 'fanout': 63, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 3.3572, 't90_s': 3.9563, 't100_s': 4.017, 'mean_s': 3.2397, 'git_bytes': 367794, 'gossip_bytes': 35748, 'fetches': 63}
+{'seed': 2, 'n': 64, 'mode': 'gossip', 'fanout': 2, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 9.0696, 't90_s': 18.6848, 't100_s': 23.7156, 'mean_s': 9.7638, 'git_bytes': 367736, 'gossip_bytes': 111482, 'fetches': 63}
+{'seed': 2, 'n': 64, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 7.381, 't90_s': 16.3442, 't100_s': 23.99, 'mean_s': 7.7538, 'git_bytes': 367610, 'gossip_bytes': 136164, 'fetches': 63}
+{'seed': 3, 'n': 4, 'mode': 'seed-only', 'fanout': 3, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.4375, 't90_s': 0.4396, 't100_s': 0.4396, 'mean_s': 0.3597, 'git_bytes': 13731, 'gossip_bytes': 1179, 'fetches': 3}
+{'seed': 3, 'n': 4, 'mode': 'gossip', 'fanout': 2, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.2342, 't90_s': 0.4276, 't100_s': 0.4276, 'mean_s': 0.2959, 'git_bytes': 13734, 'gossip_bytes': 2358, 'fetches': 3}
+{'seed': 3, 'n': 4, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.2966, 't90_s': 0.3089, 't100_s': 0.3089, 'mean_s': 0.2947, 'git_bytes': 13719, 'gossip_bytes': 2751, 'fetches': 3}
+{'seed': 3, 'n': 8, 'mode': 'seed-only', 'fanout': 7, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.7763, 't90_s': 0.7886, 't100_s': 0.7886, 'mean_s': 0.7079, 'git_bytes': 32025, 'gossip_bytes': 2751, 'fetches': 7}
+{'seed': 3, 'n': 8, 'mode': 'gossip', 'fanout': 2, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.6613, 't90_s': 9.4907, 't100_s': 9.4907, 'mean_s': 4.1796, 'git_bytes': 32039, 'gossip_bytes': 8351, 'fetches': 7}
+{'seed': 3, 'n': 8, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.5099, 't90_s': 8.8749, 't100_s': 8.8749, 'mean_s': 1.6321, 'git_bytes': 32046, 'gossip_bytes': 10262, 'fetches': 7}
+{'seed': 3, 'n': 16, 'mode': 'seed-only', 'fanout': 15, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.9781, 't90_s': 0.9951, 't100_s': 0.9965, 'mean_s': 0.9084, 'git_bytes': 68630, 'gossip_bytes': 5895, 'fetches': 15}
+{'seed': 3, 'n': 16, 'mode': 'gossip', 'fanout': 2, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 5.6334, 't90_s': 9.9877, 't100_s': 18.8708, 'mean_s': 5.9124, 'git_bytes': 68675, 'gossip_bytes': 23593, 'fetches': 15}
+{'seed': 3, 'n': 16, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 5.0762, 't90_s': 10.1051, 't100_s': 11.0059, 'mean_s': 4.0632, 'git_bytes': 68630, 'gossip_bytes': 24197, 'fetches': 15}
+{'seed': 3, 'n': 32, 'mode': 'seed-only', 'fanout': 31, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 1.9542, 't90_s': 2.0533, 't100_s': 2.0604, 'mean_s': 1.8845, 'git_bytes': 141949, 'gossip_bytes': 12183, 'fetches': 31}
+{'seed': 3, 'n': 32, 'mode': 'gossip', 'fanout': 2, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 8.0932, 't90_s': 14.0634, 't100_s': 15.5678, 'mean_s': 7.7042, 'git_bytes': 141799, 'gossip_bytes': 44576, 'fetches': 31}
+{'seed': 3, 'n': 32, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 6.631, 't90_s': 16.9113, 't100_s': 18.9741, 'mean_s': 7.4636, 'git_bytes': 141752, 'gossip_bytes': 62398, 'fetches': 31}
+{'seed': 3, 'n': 64, 'mode': 'seed-only', 'fanout': 63, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 3.4813, 't90_s': 4.0553, 't100_s': 4.1171, 'mean_s': 3.389, 'git_bytes': 288288, 'gossip_bytes': 34846, 'fetches': 63}
+{'seed': 3, 'n': 64, 'mode': 'gossip', 'fanout': 2, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 8.4558, 't90_s': 16.5514, 't100_s': 23.6614, 'mean_s': 8.5636, 'git_bytes': 288293, 'gossip_bytes': 109046, 'fetches': 63}
+{'seed': 3, 'n': 64, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 11.0262, 't90_s': 23.1445, 't100_s': 38.0313, 'mean_s': 11.9477, 'git_bytes': 288293, 'gossip_bytes': 174328, 'fetches': 63}
+{'seed': 4, 'n': 4, 'mode': 'seed-only', 'fanout': 3, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.415, 't90_s': 0.4184, 't100_s': 0.4184, 'mean_s': 0.3413, 'git_bytes': 13734, 'gossip_bytes': 1179, 'fetches': 3}
+{'seed': 4, 'n': 4, 'mode': 'gossip', 'fanout': 2, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.2226, 't90_s': 0.43, 't100_s': 0.43, 'mean_s': 0.2915, 'git_bytes': 13725, 'gossip_bytes': 2358, 'fetches': 3}
+{'seed': 4, 'n': 4, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.2566, 't90_s': 0.2606, 't100_s': 0.2606, 'mean_s': 0.2567, 'git_bytes': 13740, 'gossip_bytes': 1572, 'fetches': 3}
+{'seed': 4, 'n': 8, 'mode': 'seed-only', 'fanout': 7, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.5937, 't90_s': 0.6022, 't100_s': 0.6022, 'mean_s': 0.5277, 'git_bytes': 32046, 'gossip_bytes': 2751, 'fetches': 7}
+{'seed': 4, 'n': 8, 'mode': 'gossip', 'fanout': 2, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 7.8295, 't90_s': 10.6653, 't100_s': 10.6653, 'mean_s': 5.0734, 'git_bytes': 32060, 'gossip_bytes': 8758, 'fetches': 7}
+{'seed': 4, 'n': 8, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.5277, 't90_s': 0.7866, 't100_s': 0.7866, 'mean_s': 0.4638, 'git_bytes': 32046, 'gossip_bytes': 8253, 'fetches': 7}
+{'seed': 4, 'n': 16, 'mode': 'seed-only', 'fanout': 15, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 1.0083, 't90_s': 1.0376, 't100_s': 1.0383, 'mean_s': 0.9488, 'git_bytes': 68625, 'gossip_bytes': 5880, 'fetches': 15}
+{'seed': 4, 'n': 16, 'mode': 'gossip', 'fanout': 2, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 8.2149, 't90_s': 9.6159, 't100_s': 17.5104, 'mean_s': 8.0809, 'git_bytes': 68660, 'gossip_bytes': 21937, 'fetches': 15}
+{'seed': 4, 'n': 16, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 0.8125, 't90_s': 10.0074, 't100_s': 11.0117, 'mean_s': 4.2615, 'git_bytes': 68655, 'gossip_bytes': 24197, 'fetches': 15}
+{'seed': 4, 'n': 32, 'mode': 'seed-only', 'fanout': 31, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 1.8522, 't90_s': 1.9579, 't100_s': 1.9762, 'mean_s': 1.7877, 'git_bytes': 141856, 'gossip_bytes': 12183, 'fetches': 31}
+{'seed': 4, 'n': 32, 'mode': 'gossip', 'fanout': 2, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 8.9984, 't90_s': 18.5271, 't100_s': 19.6465, 'mean_s': 9.8009, 'git_bytes': 141928, 'gossip_bytes': 51607, 'fetches': 31}
+{'seed': 4, 'n': 32, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 5.4295, 't90_s': 15.1493, 't100_s': 17.2239, 'mean_s': 6.2679, 'git_bytes': 141861, 'gossip_bytes': 59299, 'fetches': 31}
+{'seed': 4, 'n': 64, 'mode': 'seed-only', 'fanout': 63, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 3.9597, 't90_s': 4.3088, 't100_s': 4.374, 'mean_s': 3.8512, 'git_bytes': 288288, 'gossip_bytes': 35341, 'fetches': 63}
+{'seed': 4, 'n': 64, 'mode': 'gossip', 'fanout': 2, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 8.4629, 't90_s': 17.4882, 't100_s': 19.4941, 'mean_s': 9.3646, 'git_bytes': 288298, 'gossip_bytes': 100772, 'fetches': 63}
+{'seed': 4, 'n': 64, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 10.0, 'drop_rate': 0.0, 't50_s': 7.1585, 't90_s': 14.2994, 't100_s': 18.6133, 'mean_s': 7.5046, 'git_bytes': 288366, 'gossip_bytes': 124296, 'fetches': 63}
+
+[4/9] Running exp4_antientropy...
+{'seed': 0, 'n': 8, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 2.0, 'drop_rate': 0.0, 't50_s': 0.7115, 't90_s': 2.7481, 't100_s': 2.7481, 'mean_s': 0.9397, 'git_bytes': 32361, 'gossip_bytes': 15130, 'fetches': 7}
+{'seed': 0, 'n': 8, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 2.0, 'drop_rate': 0.25, 't50_s': 0.601, 't90_s': 1.3001, 't100_s': 1.3001, 'mean_s': 0.6022, 'git_bytes': 32375, 'gossip_bytes': 10695, 'fetches': 7}
+{'seed': 0, 'n': 8, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 2.0, 'drop_rate': 0.5, 't50_s': 0.5281, 't90_s': 0.7875, 't100_s': 0.7875, 'mean_s': 0.5181, 'git_bytes': 32375, 'gossip_bytes': 7074, 'fetches': 7}
+{'seed': 0, 'n': 8, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 2.0, 'drop_rate': 0.75, 't50_s': 2.6372, 't90_s': 2.8934, 't100_s': 2.8934, 'mean_s': 1.9929, 'git_bytes': 32375, 'gossip_bytes': 13951, 'fetches': 7}
+{'seed': 0, 'n': 8, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 2.0, 'drop_rate': 1.0, 't50_s': 3.0549, 't90_s': 4.7825, 't100_s': 4.7825, 'mean_s': 2.9893, 'git_bytes': 32382, 'gossip_bytes': 15172, 'fetches': 7}
+{'seed': 1, 'n': 8, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 2.0, 'drop_rate': 0.0, 't50_s': 0.5495, 't90_s': 1.9457, 't100_s': 1.9457, 'mean_s': 0.6692, 'git_bytes': 40852, 'gossip_bytes': 11916, 'fetches': 7}
+{'seed': 1, 'n': 8, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 2.0, 'drop_rate': 0.25, 't50_s': 0.6141, 't90_s': 0.9309, 't100_s': 0.9309, 'mean_s': 0.5432, 'git_bytes': 40862, 'gossip_bytes': 9881, 'fetches': 7}
+{'seed': 1, 'n': 8, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 2.0, 'drop_rate': 0.5, 't50_s': 0.633, 't90_s': 1.2457, 't100_s': 1.2457, 'mean_s': 0.6331, 'git_bytes': 40864, 'gossip_bytes': 9856, 'fetches': 7}
+{'seed': 1, 'n': 8, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 2.0, 'drop_rate': 0.75, 't50_s': 0.7708, 't90_s': 1.5031, 't100_s': 1.5031, 'mean_s': 0.869, 'git_bytes': 40885, 'gossip_bytes': 9516, 'fetches': 7}
+{'seed': 1, 'n': 8, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 2.0, 'drop_rate': 1.0, 't50_s': 2.3571, 't90_s': 6.5052, 't100_s': 6.5052, 'mean_s': 3.5108, 'git_bytes': 40857, 'gossip_bytes': 19242, 'fetches': 7}
+{'seed': 2, 'n': 8, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 2.0, 'drop_rate': 0.0, 't50_s': 0.5304, 't90_s': 0.8476, 't100_s': 0.8476, 'mean_s': 0.4995, 'git_bytes': 40880, 'gossip_bytes': 10288, 'fetches': 7}
+{'seed': 2, 'n': 8, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 2.0, 'drop_rate': 0.25, 't50_s': 0.571, 't90_s': 1.5902, 't100_s': 1.5902, 'mean_s': 0.6032, 'git_bytes': 40859, 'gossip_bytes': 11102, 'fetches': 7}
+{'seed': 2, 'n': 8, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 2.0, 'drop_rate': 0.5, 't50_s': 0.8187, 't90_s': 1.3217, 't100_s': 1.3217, 'mean_s': 0.7864, 'git_bytes': 40838, 'gossip_bytes': 11102, 'fetches': 7}
+{'seed': 2, 'n': 8, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 2.0, 'drop_rate': 0.75, 't50_s': 2.0188, 't90_s': 3.9523, 't100_s': 3.9523, 'mean_s': 2.272, 'git_bytes': 40838, 'gossip_bytes': 14737, 'fetches': 7}
+{'seed': 2, 'n': 8, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 2.0, 'drop_rate': 1.0, 't50_s': 1.6735, 't90_s': 4.6148, 't100_s': 4.6148, 'mean_s': 2.4664, 'git_bytes': 40831, 'gossip_bytes': 15579, 'fetches': 7}
+{'seed': 3, 'n': 8, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 2.0, 'drop_rate': 0.0, 't50_s': 0.5196, 't90_s': 0.7842, 't100_s': 0.7842, 'mean_s': 0.5037, 'git_bytes': 32032, 'gossip_bytes': 9881, 'fetches': 7}
+{'seed': 3, 'n': 8, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 2.0, 'drop_rate': 0.25, 't50_s': 0.5084, 't90_s': 1.5316, 't100_s': 1.5316, 'mean_s': 0.6851, 'git_bytes': 32037, 'gossip_bytes': 11509, 'fetches': 7}
+{'seed': 3, 'n': 8, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 2.0, 'drop_rate': 0.5, 't50_s': 0.479, 't90_s': 0.9282, 't100_s': 0.9282, 'mean_s': 0.5428, 'git_bytes': 32039, 'gossip_bytes': 9474, 'fetches': 7}
+{'seed': 3, 'n': 8, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 2.0, 'drop_rate': 0.75, 't50_s': 0.7944, 't90_s': 2.1092, 't100_s': 2.1092, 'mean_s': 1.0456, 'git_bytes': 32039, 'gossip_bytes': 12730, 'fetches': 7}
+{'seed': 3, 'n': 8, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 2.0, 'drop_rate': 1.0, 't50_s': 2.2757, 't90_s': 4.0884, 't100_s': 4.0884, 'mean_s': 2.1654, 'git_bytes': 32011, 'gossip_bytes': 14728, 'fetches': 7}
+{'seed': 4, 'n': 8, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 2.0, 'drop_rate': 0.0, 't50_s': 0.5688, 't90_s': 0.8231, 't100_s': 0.8231, 'mean_s': 0.486, 'git_bytes': 32046, 'gossip_bytes': 9881, 'fetches': 7}
+{'seed': 4, 'n': 8, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 2.0, 'drop_rate': 0.25, 't50_s': 0.5605, 't90_s': 0.7951, 't100_s': 0.7951, 'mean_s': 0.4718, 'git_bytes': 32011, 'gossip_bytes': 9067, 'fetches': 7}
+{'seed': 4, 'n': 8, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 2.0, 'drop_rate': 0.5, 't50_s': 0.497, 't90_s': 0.7596, 't100_s': 0.7596, 'mean_s': 0.5055, 'git_bytes': 32060, 'gossip_bytes': 7888, 'fetches': 7}
+{'seed': 4, 'n': 8, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 2.0, 'drop_rate': 0.75, 't50_s': 0.7867, 't90_s': 1.3439, 't100_s': 1.3439, 'mean_s': 0.8402, 'git_bytes': 32018, 'gossip_bytes': 10288, 'fetches': 7}
+{'seed': 4, 'n': 8, 'mode': 'gossip', 'fanout': 3, 'antientropy_s': 2.0, 'drop_rate': 1.0, 't50_s': 2.4668, 't90_s': 3.4429, 't100_s': 3.4429, 'mean_s': 2.1479, 'git_bytes': 32044, 'gossip_bytes': 14728, 'fetches': 7}
+
+[5/9] Running exp6_multinode across 4 nodes (disjoint + conflict)...
+{'seed': 0, 'nodes': 4, 'conflict': 0, 'history': 50, 'k': 5, 'detect_s': 3.2379, 'merge_conv_s': 0.6752, 'ff_conv_s': 26.7537, 'restart_s': 0.1336, 'detect_git_bytes': 25500, 'detect_gossip_bytes': 14500, 'merge_git_bytes': 10452, 'merge_gossip_bytes': 4411}
+{'seed': 1, 'nodes': 4, 'conflict': 0, 'history': 50, 'k': 5, 'detect_s': 31.1391, 'merge_conv_s': 0.6922, 'ff_conv_s': 28.2983, 'restart_s': 0.1432, 'detect_git_bytes': 25224, 'detect_gossip_bytes': 29789, 'merge_git_bytes': 10440, 'merge_gossip_bytes': 4397}
+{'seed': 2, 'nodes': 4, 'conflict': 0, 'history': 50, 'k': 5, 'detect_s': 3.3227, 'merge_conv_s': 0.6741, 'ff_conv_s': 26.6567, 'restart_s': 0.144, 'detect_git_bytes': 25209, 'detect_gossip_bytes': 15001, 'merge_git_bytes': 10440, 'merge_gossip_bytes': 5413}
+{'seed': 3, 'nodes': 4, 'conflict': 0, 'history': 50, 'k': 5, 'detect_s': 3.1181, 'merge_conv_s': 0.6773, 'ff_conv_s': 27.3649, 'restart_s': 0.1292, 'detect_git_bytes': 25509, 'detect_gossip_bytes': 13526, 'merge_git_bytes': 10431, 'merge_gossip_bytes': 4912}
+{'seed': 4, 'nodes': 4, 'conflict': 0, 'history': 50, 'k': 5, 'detect_s': 2.5483, 'merge_conv_s': 0.5054, 'ff_conv_s': 28.171, 'restart_s': 0.1435, 'detect_git_bytes': 25512, 'detect_gossip_bytes': 12995, 'merge_git_bytes': 10437, 'merge_gossip_bytes': 3902}
+{'seed': 0, 'nodes': 4, 'conflict': 1, 'history': 50, 'k': 5, 'detect_s': 3.3105, 'merge_conv_s': 0.6616, 'ff_conv_s': 26.8015, 'restart_s': 0.1305, 'detect_git_bytes': 26196, 'detect_gossip_bytes': 14467, 'merge_git_bytes': 9879, 'merge_gossip_bytes': 4402}
+{'seed': 1, 'nodes': 4, 'conflict': 1, 'history': 50, 'k': 5, 'detect_s': 2.6114, 'merge_conv_s': 0.6569, 'ff_conv_s': 27.7975, 'restart_s': 0.1432, 'detect_git_bytes': 25905, 'detect_gossip_bytes': 18222, 'merge_git_bytes': 9891, 'merge_gossip_bytes': 4888}
+{'seed': 2, 'nodes': 4, 'conflict': 1, 'history': 50, 'k': 5, 'detect_s': 3.1594, 'merge_conv_s': 0.6646, 'ff_conv_s': 27.2381, 'restart_s': 0.1464, 'detect_git_bytes': 25887, 'detect_gossip_bytes': 18767, 'merge_git_bytes': 9884, 'merge_gossip_bytes': 4397}
+{'seed': 3, 'nodes': 4, 'conflict': 1, 'history': 50, 'k': 5, 'detect_s': 3.8188, 'merge_conv_s': 0.6604, 'ff_conv_s': 27.0378, 'restart_s': 0.1453, 'detect_git_bytes': 25902, 'detect_gossip_bytes': 18767, 'merge_git_bytes': 9891, 'merge_gossip_bytes': 4898}
+{'seed': 4, 'nodes': 4, 'conflict': 1, 'history': 50, 'k': 5, 'detect_s': 3.9077, 'merge_conv_s': 0.9202, 'ff_conv_s': 26.9922, 'restart_s': 0.1323, 'detect_git_bytes': 25932, 'detect_gossip_bytes': 19268, 'merge_git_bytes': 9885, 'merge_gossip_bytes': 4898}
+
+[6/9] Running exp7_security...
+{'seed': 0, 'attack': 'forged', 'rejected': 1, 'intact': 1, 'fsck_ok': 1, 'seconds': 0.2246, 'bytes': 2555}
+{'seed': 0, 'attack': 'tampered', 'rejected': 1, 'intact': 1, 'fsck_ok': 1, 'seconds': 0.2193, 'bytes': 2509}
+{'seed': 0, 'attack': 'rollback', 'rejected': 1, 'intact': 1, 'fsck_ok': 1, 'seconds': 0.0709, 'bytes': 913}
+{'seed': 0, 'attack': 'non_maintainer', 'rejected': 1, 'intact': 1, 'fsck_ok': 1, 'seconds': 0.2117, 'bytes': 1165}
+{'seed': 0, 'attack': 'gossip_replay', 'rejected': 1, 'intact': 1, 'fsck_ok': 1, 'seconds': 0.0039, 'bytes': 334}
+{'seed': 0, 'attack': 'truncated_pack', 'rejected': 1, 'intact': 1, 'fsck_ok': 1, 'seconds': 0.0026, 'bytes': 0}
+{'seed': 1, 'attack': 'forged', 'rejected': 1, 'intact': 1, 'fsck_ok': 1, 'seconds': 0.2199, 'bytes': 2555}
+{'seed': 1, 'attack': 'tampered', 'rejected': 1, 'intact': 1, 'fsck_ok': 1, 'seconds': 0.2148, 'bytes': 2510}
+{'seed': 1, 'attack': 'rollback', 'rejected': 1, 'intact': 1, 'fsck_ok': 1, 'seconds': 0.0714, 'bytes': 913}
+{'seed': 1, 'attack': 'non_maintainer', 'rejected': 1, 'intact': 1, 'fsck_ok': 1, 'seconds': 0.2298, 'bytes': 1165}
+{'seed': 1, 'attack': 'gossip_replay', 'rejected': 1, 'intact': 1, 'fsck_ok': 1, 'seconds': 0.0041, 'bytes': 334}
+{'seed': 1, 'attack': 'truncated_pack', 'rejected': 1, 'intact': 1, 'fsck_ok': 1, 'seconds': 0.0027, 'bytes': 0}
+{'seed': 2, 'attack': 'forged', 'rejected': 1, 'intact': 1, 'fsck_ok': 1, 'seconds': 0.2271, 'bytes': 2555}
+{'seed': 2, 'attack': 'tampered', 'rejected': 1, 'intact': 1, 'fsck_ok': 1, 'seconds': 0.2286, 'bytes': 2509}
+{'seed': 2, 'attack': 'rollback', 'rejected': 1, 'intact': 1, 'fsck_ok': 1, 'seconds': 0.0716, 'bytes': 913}
+{'seed': 2, 'attack': 'non_maintainer', 'rejected': 1, 'intact': 1, 'fsck_ok': 1, 'seconds': 0.2445, 'bytes': 1166}
+{'seed': 2, 'attack': 'gossip_replay', 'rejected': 1, 'intact': 1, 'fsck_ok': 1, 'seconds': 0.0043, 'bytes': 334}
+{'seed': 2, 'attack': 'truncated_pack', 'rejected': 1, 'intact': 1, 'fsck_ok': 1, 'seconds': 0.0026, 'bytes': 0}
+{'seed': 3, 'attack': 'forged', 'rejected': 1, 'intact': 1, 'fsck_ok': 1, 'seconds': 0.2334, 'bytes': 2555}
+{'seed': 3, 'attack': 'tampered', 'rejected': 1, 'intact': 1, 'fsck_ok': 1, 'seconds': 0.2207, 'bytes': 2510}
+{'seed': 3, 'attack': 'rollback', 'rejected': 1, 'intact': 1, 'fsck_ok': 1, 'seconds': 0.0735, 'bytes': 912}
+{'seed': 3, 'attack': 'non_maintainer', 'rejected': 1, 'intact': 1, 'fsck_ok': 1, 'seconds': 0.2426, 'bytes': 1165}
+{'seed': 3, 'attack': 'gossip_replay', 'rejected': 1, 'intact': 1, 'fsck_ok': 1, 'seconds': 0.0036, 'bytes': 334}
+{'seed': 3, 'attack': 'truncated_pack', 'rejected': 1, 'intact': 1, 'fsck_ok': 1, 'seconds': 0.0026, 'bytes': 0}
+{'seed': 4, 'attack': 'forged', 'rejected': 1, 'intact': 1, 'fsck_ok': 1, 'seconds': 0.226, 'bytes': 2552}
+{'seed': 4, 'attack': 'tampered', 'rejected': 1, 'intact': 1, 'fsck_ok': 1, 'seconds': 0.2258, 'bytes': 2509}
+{'seed': 4, 'attack': 'rollback', 'rejected': 1, 'intact': 1, 'fsck_ok': 1, 'seconds': 0.0737, 'bytes': 912}
+{'seed': 4, 'attack': 'non_maintainer', 'rejected': 1, 'intact': 1, 'fsck_ok': 1, 'seconds': 0.2523, 'bytes': 1166}
+{'seed': 4, 'attack': 'gossip_replay', 'rejected': 1, 'intact': 1, 'fsck_ok': 1, 'seconds': 0.0041, 'bytes': 334}
+{'seed': 4, 'attack': 'truncated_pack', 'rejected': 1, 'intact': 1, 'fsck_ok': 1, 'seconds': 0.0027, 'bytes': 0}
+
+[7/9] Running exp8_overhead...
+{'seed': 0, 'n_refs': 3, 'refs_blob_bytes': 172, 'sig_bytes': 64, 'git_objects_bytes': 530, 'sign_ms': 0.0831, 'publish_ms': 24.8891, 'verify_ms': 7.1312}
+{'seed': 0, 'n_refs': 7, 'refs_blob_bytes': 420, 'sig_bytes': 64, 'git_objects_bytes': 778, 'sign_ms': 0.0861, 'publish_ms': 25.7792, 'verify_ms': 7.3773}
+{'seed': 0, 'n_refs': 22, 'refs_blob_bytes': 1350, 'sig_bytes': 64, 'git_objects_bytes': 1708, 'sign_ms': 0.0861, 'publish_ms': 28.9315, 'verify_ms': 7.0551}
+{'seed': 0, 'n_refs': 52, 'refs_blob_bytes': 3210, 'sig_bytes': 64, 'git_objects_bytes': 3568, 'sign_ms': 0.0947, 'publish_ms': 35.0249, 'verify_ms': 7.0251}
+{'seed': 1, 'n_refs': 3, 'refs_blob_bytes': 172, 'sig_bytes': 64, 'git_objects_bytes': 530, 'sign_ms': 0.0823, 'publish_ms': 25.1661, 'verify_ms': 7.0943}
+{'seed': 1, 'n_refs': 7, 'refs_blob_bytes': 420, 'sig_bytes': 64, 'git_objects_bytes': 778, 'sign_ms': 0.0827, 'publish_ms': 25.1612, 'verify_ms': 6.9724}
+{'seed': 1, 'n_refs': 22, 'refs_blob_bytes': 1350, 'sig_bytes': 64, 'git_objects_bytes': 1708, 'sign_ms': 0.0869, 'publish_ms': 28.1606, 'verify_ms': 6.9918}
+{'seed': 1, 'n_refs': 52, 'refs_blob_bytes': 3210, 'sig_bytes': 64, 'git_objects_bytes': 3568, 'sign_ms': 0.0961, 'publish_ms': 35.1975, 'verify_ms': 7.1019}
+{'seed': 2, 'n_refs': 3, 'refs_blob_bytes': 172, 'sig_bytes': 64, 'git_objects_bytes': 530, 'sign_ms': 0.0832, 'publish_ms': 24.9416, 'verify_ms': 7.112}
+{'seed': 2, 'n_refs': 7, 'refs_blob_bytes': 420, 'sig_bytes': 64, 'git_objects_bytes': 778, 'sign_ms': 0.0869, 'publish_ms': 25.4329, 'verify_ms': 7.2488}
+{'seed': 2, 'n_refs': 22, 'refs_blob_bytes': 1350, 'sig_bytes': 64, 'git_objects_bytes': 1708, 'sign_ms': 0.0865, 'publish_ms': 29.239, 'verify_ms': 7.0323}
+{'seed': 2, 'n_refs': 52, 'refs_blob_bytes': 3210, 'sig_bytes': 64, 'git_objects_bytes': 3568, 'sign_ms': 0.0935, 'publish_ms': 35.2231, 'verify_ms': 7.0543}
+{'seed': 3, 'n_refs': 3, 'refs_blob_bytes': 172, 'sig_bytes': 64, 'git_objects_bytes': 530, 'sign_ms': 0.0848, 'publish_ms': 24.6728, 'verify_ms': 7.0309}
+{'seed': 3, 'n_refs': 7, 'refs_blob_bytes': 420, 'sig_bytes': 64, 'git_objects_bytes': 778, 'sign_ms': 0.09, 'publish_ms': 26.5619, 'verify_ms': 7.6291}
+{'seed': 3, 'n_refs': 22, 'refs_blob_bytes': 1350, 'sig_bytes': 64, 'git_objects_bytes': 1708, 'sign_ms': 0.0852, 'publish_ms': 28.1036, 'verify_ms': 7.1577}
+{'seed': 3, 'n_refs': 52, 'refs_blob_bytes': 3210, 'sig_bytes': 64, 'git_objects_bytes': 3568, 'sign_ms': 0.095, 'publish_ms': 39.8816, 'verify_ms': 7.3496}
+{'seed': 4, 'n_refs': 3, 'refs_blob_bytes': 172, 'sig_bytes': 64, 'git_objects_bytes': 530, 'sign_ms': 0.0861, 'publish_ms': 27.5149, 'verify_ms': 7.3857}
+{'seed': 4, 'n_refs': 7, 'refs_blob_bytes': 420, 'sig_bytes': 64, 'git_objects_bytes': 778, 'sign_ms': 0.0877, 'publish_ms': 29.2257, 'verify_ms': 7.3419}
+{'seed': 4, 'n_refs': 22, 'refs_blob_bytes': 1350, 'sig_bytes': 64, 'git_objects_bytes': 1708, 'sign_ms': 0.0911, 'publish_ms': 32.6723, 'verify_ms': 7.5105}
+{'seed': 4, 'n_refs': 52, 'refs_blob_bytes': 3210, 'sig_bytes': 64, 'git_objects_bytes': 3568, 'sign_ms': 0.0933, 'publish_ms': 40.8122, 'verify_ms': 7.5165}
+
+[8/9] Running exp_resources...
+{'seed': 0, 'processes': 1, 'rss_mb': 29.37, 'cpu_pct': 0.0, 'window_s': 3.0}
+{'seed': 1, 'processes': 1, 'rss_mb': 29.43, 'cpu_pct': 0.0, 'window_s': 3.0}
+{'seed': 2, 'processes': 1, 'rss_mb': 29.45, 'cpu_pct': 0.0, 'window_s': 3.0}
+{'seed': 3, 'processes': 1, 'rss_mb': 29.11, 'cpu_pct': 0.0, 'window_s': 3.0}
+{'seed': 4, 'processes': 1, 'rss_mb': 29.08, 'cpu_pct': 0.0, 'window_s': 3.0}
+mean RSS = 29.29 MiB, mean CPU = 0.00%
+
+[9/9] Generating summaries and figures...
+wrote ['exp1_divergence.png', 'exp2_incremental.png', 'exp3_gossip_scaling.png', 'exp3_tail.png', 'exp4_antientropy.png', 'exp5_security.png', 'exp6_multinode.png', 'exp7_security.png', 'exp8_overhead.png']
+
+=========================================
+All experiments completed at Sat Nov 28 15:38:23 IST 2026
+Results in: /home/cs3401.04/gitweave/results
+Figures in: /home/cs3401.04/gitweave/figures
+=========================================

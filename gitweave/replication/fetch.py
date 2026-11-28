@@ -150,6 +150,7 @@ def promote(repo: Repo, nid: str) -> str:
     missing = [r for r, oid in rec.refs.items() if not gitutil.has_object(repo.path, oid)]
     if missing:
         raise ValueError(f"signed refs not present after fetch: {missing}")
+    gitutil.check_connectivity(repo.path, list(rec.refs.values()))
 
     prefix = ns_prefix(nid)
     current = repo.namespace_refs(nid)

@@ -115,3 +115,102 @@ def test_relay_serves_third_party_namespace(alice_serving, make_profile):
     finally:
         d.terminate()
         d.wait()
+
+
+def test_git_fsck_after_accepted_and_rejected_fetches(alice_serving, make_profile):
+    """NFR-6 / R-EXP-7: git fsck passes after both valid and rejected syncs."""
+    alice, wd, rid, cfg, fetcher = alice_serving
+    a = alice.identity()
+    bob = make_profile("bob")
+    Policy(bob.policy_path).add(rid)
+    res = sync_with_peer(bob, fetcher, rid, cfg.host, cfg.git_port)
+    assert a.nid in res.accepted
+    bob_repo = Storage(bob.storage_dir).repo(rid)
+    gitutil.git(bob_repo.path, "fsck", "--full")
+
+    # Serve a forged update -> rejected, namespace intact, fsck still passes.
+    alice_repo = Storage(alice.storage_dir).repo(rid)
+    rec = sigrefs.read(alice_repo, alice_repo.sigrefs_oid(a.nid))
+    bad_sig = make_profile("mallory").identity().sign(b"bad")
+    tree = gitutil.mktree(alice_repo.path, {
+        "refs": gitutil.hash_object(alice_repo.path, rec.refs_blob),
+        "signature": gitutil.hash_object(alice_repo.path, bad_sig),
+    })
+    forged = gitutil.commit_tree(alice_repo.path, tree, "forged", parents=[rec.oid])
+    gitutil.update_ref(alice_repo.path, ns_prefix(a.nid) + "refs/rad/sigrefs", forged)
+
+    res2 = sync_with_peer(bob, fetcher, rid, cfg.host, cfg.git_port)
+    assert a.nid in res2.rejected
+    assert bob_repo.sigrefs_oid(a.nid) == rec.oid
+    gitutil.git(bob_repo.path, "fsck", "--full")
+
+
+def test_truncated_pack_rejected_and_fsck_clean(alice_serving, make_profile):
+    """NFR-6 / R-EXP-7: truncated git:// response fails without corrupting storage."""
+    import socket
+    import threading
+
+    alice, wd, rid, cfg, fetcher = alice_serving
+    bob = make_profile("bob")
+    Policy(bob.policy_path).add(rid)
+    sync_with_peer(bob, fetcher, rid, cfg.host, cfg.git_port)
+    bob_repo = Storage(bob.storage_dir).repo(rid)
+    before_sig = bob_repo.sigrefs_oid(alice.identity().nid)
+
+    srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    srv.bind(("127.0.0.1", 0))
+    srv.listen(4)
+    port = srv.getsockname()[1]
+
+    def serve_truncated():
+        try:
+            conn, _ = srv.accept()
+            conn.recv(4096)
+            conn.sendall(b"0050truncated-incomplete-pkt")
+            conn.close()
+        except OSError:
+            pass
+
+    t = threading.Thread(target=serve_truncated, daemon=True)
+    t.start()
+    try:
+        with pytest.raises(gitutil.GitError):
+            sync_with_peer(bob, fetcher, rid, "127.0.0.1", port)
+        assert bob_repo.sigrefs_oid(alice.identity().nid) == before_sig
+        gitutil.git(bob_repo.path, "fsck", "--full")
+    finally:
+        srv.close()
+        t.join(timeout=1.0)
+
+
+def test_promote_rejects_broken_connectivity(make_profile, make_workdir):
+    """FR-10 / R-NS-4: promote() verifies full object connectivity, not just tip presence."""
+    from gitweave.replication.fetch import promote
+    from gitweave.storage import SIGREFS, staging_prefix
+
+    alice = make_profile("alice")
+    wd = make_workdir("alice")
+    commit(wd, "a.txt", "1")
+    rid = init_repo(alice, wd, "proj")
+    repo = Storage(alice.storage_dir).repo(rid)
+    a_ident = alice.identity()
+
+    # Create a commit in a temporary repo whose tree/blob we do NOT copy to `repo`,
+    # then copy only the commit object? Easier: create a signed record pointing to
+    # a commit with a missing parent/tree by deleting a reachable blob from `repo`.
+    bob = make_profile("bob")
+    bob_st = Storage(bob.storage_dir)
+    bob_st.create(rid)
+    bob_repo = bob_st.repo(rid)
+    gitutil.git(bob_repo.path, "fetch", "--quiet", str(repo.path),
+                f"{ns_prefix(a_ident.nid)}refs/*:{staging_prefix(a_ident.nid)}refs/*")
+    # Delete the blob object of a.txt from bob's object store before promote().
+    tip = bob_repo.staged_refs(a_ident.nid)["refs/heads/main"]
+    blob_oid = gitutil.git(bob_repo.path, "rev-parse", f"{tip}:a.txt")
+    obj_file = bob_repo.path / "objects" / blob_oid[:2] / blob_oid[2:]
+    obj_file.chmod(0o644)
+    obj_file.unlink()
+
+    with pytest.raises(gitutil.GitError):
+        promote(bob_repo, a_ident.nid)
+    assert bob_repo.namespace_refs(a_ident.nid) == {}

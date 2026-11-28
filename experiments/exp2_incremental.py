@@ -15,8 +15,11 @@ Usage: python -m experiments.exp2_incremental --seeds 0 1 2 3 4
 import argparse
 import random
 import shutil
+import time
 
+from gitweave import gitutil
 from gitweave.config import Profile
+from gitweave.metrics.proxy import CountingProxy
 from gitweave.metrics.timing import append_csv
 from gitweave.policy import Policy
 from gitweave.replication.fetch import Fetcher, sync_with_peer
@@ -54,6 +57,25 @@ def run(seed: int, history: int, k: int) -> dict:
         inc = sync_with_peer(a, fetcher, rid, cfg.host, cfg.git_port)
         b = fresh_peer(d / "b", rid)
         full1 = sync_with_peer(b, fetcher, rid, cfg.host, cfg.git_port)
+
+        # Plain git clone baseline of the H+K-commit repo (without gitweave).
+        plain_srv = d / "plain_srv"
+        plain_srv.mkdir()
+        gitutil.git(None, "clone", "--bare", "--quiet", str(wd), str(plain_srv / "repo.git"))
+        plain_port = free_port()
+        plain_daemon = start_daemon(plain_srv, cfg.host, plain_port)
+        plain_proxy = CountingProxy(cfg.host, plain_port)
+        try:
+            t0 = time.perf_counter()
+            gitutil.git(None, "clone", "--quiet",
+                        f"git://127.0.0.1:{plain_proxy.port}/repo.git", str(d / "plain_clone"))
+            plain_s = time.perf_counter() - t0
+            time.sleep(0.01)
+            p_in, p_out = plain_proxy.snapshot()
+        finally:
+            plain_proxy.close()
+            plain_daemon.terminate()
+            plain_daemon.wait()
     finally:
         fetcher.close()
         daemon.terminate()
@@ -64,7 +86,8 @@ def run(seed: int, history: int, k: int) -> dict:
     return {"seed": seed, "history": history, "k": k,
             "full_initial_bytes": total(full0), "full_initial_s": round(full0.seconds, 4),
             "incremental_bytes": total(inc), "incremental_s": round(inc.seconds, 4),
-            "full_after_bytes": total(full1), "full_after_s": round(full1.seconds, 4)}
+            "full_after_bytes": total(full1), "full_after_s": round(full1.seconds, 4),
+            "plain_clone_bytes": p_in + p_out, "plain_clone_s": round(plain_s, 4)}
 
 
 def main():

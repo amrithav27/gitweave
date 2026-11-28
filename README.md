@@ -56,8 +56,10 @@ python -m experiments.exp1_divergence             # R-EXP-1 (add --conflict for 
 python -m experiments.exp2_incremental            # R-EXP-2
 python -m experiments.exp3_gossip_scaling         # R-EXP-3
 python -m experiments.exp4_antientropy            # R-EXP-4
-python -m experiments.exp5_security               # R-EXP-5
-sbatch run_rce.sh                                 # R-EXP-1..6 on SLURM (exp6 across 4 nodes)
+python -m experiments.exp7_security               # R-EXP-7
+python -m experiments.exp8_overhead               # R-EXP-8
+python -m experiments.exp_resources               # NFR-7
+sbatch run_rce.sh                                 # R-EXP-1..8 on SLURM (exp6 across 4 nodes)
 python -m experiments.plot                        # summaries -> results/, figures -> figures/
 python -m experiments.demo                        # step-by-step live demo with web UI
 ```
@@ -76,7 +78,7 @@ gitweave/            identity, project (identity doc), storage, sigrefs, canonic
   gossip/            messages, peer table, node, anti-entropy
   metrics/           counting proxy, event log
   web/               gw web: JSON API + static page
-experiments/         harness + exp1-6 + plot + demo
+experiments/         harness + exp1-4, exp6-8, exp_resources + plot + demo
 tests/               pytest
-REPORT.md            final report and results summary
+docs/                REQUIREMENTS.md, Status.md, design.md, REPORT.md
 ```

@@ -144,3 +144,31 @@ def test_peer_table_bounded_and_keeps_seeds():
     t.upsert("zC", "h", 1, 2)
     assert set(t.peers) == {"zSeed", "zB", "zC"}
     assert t.upsert("zSelf", "h", 1, 2) is None
+
+
+def test_replayed_gossip_message_dropped(make_profile):
+    """R-GOS-2 / R-EXP-7: duplicate and older-timestamp gossip messages are dropped."""
+    async def scenario():
+        alice = make_profile("alice")
+        bob = make_profile("bob")
+        nb = Node(bob)
+        a_ident = alice.identity()
+        clock = messages.Clock()
+        m_old = messages.make(a_ident, clock, "node", {
+            "alias": "old-alias",
+            "addresses": [{"host": "127.0.0.1", "gossip_port": 9001, "git_port": 9002}],
+        })
+        m_new = messages.make(a_ident, clock, "node", {
+            "alias": "new-alias",
+            "addresses": [{"host": "127.0.0.1", "gossip_port": 9001, "git_port": 9002}],
+        })
+
+        await nb.handle(m_new, 100)
+        assert nb.peers.get(a_ident.nid).alias == "new-alias"
+
+        # Exact replay and older-timestamp replay must both be ignored.
+        assert await nb.handle(m_new, 100) == []
+        assert await nb.handle(m_old, 100) == []
+        assert nb.peers.get(a_ident.nid).alias == "new-alias"
+
+    asyncio.run(scenario())

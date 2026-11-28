@@ -29,7 +29,7 @@ from .harness import RESULTS, Cluster, make_history, run_id, wait_until
 
 
 def run(seed: int, n: int, mode: str, fanout: int, ae: float, drop: float = 0.0,
-        name: str = "exp3") -> dict:
+        name: str = "exp3", arrivals_out: str | None = None) -> dict:
     rng = random.Random(seed)
     tag = run_id(seed, n=n, m=mode, f=fanout, d=drop)
     gossip = mode == "gossip"
@@ -77,8 +77,20 @@ def run(seed: int, n: int, mode: str, fanout: int, ae: float, drop: float = 0.0,
             if i == PUB:
                 continue
             evs = [e for e in cl.events(i, "fetch", t0) if e["accepted"].get(pnid) == target]
-            times.append(min(e["t"] for e in evs) - t0)
-            t_last = max(t_last, min(e["t"] for e in evs))
+            t_arr = min(e["t"] for e in evs)
+            dt = t_arr - t0
+            times.append(dt)
+            t_last = max(t_last, t_arr)
+            if arrivals_out:
+                g_evs = [e for e in cl.events(i, "gossip_in", t0)
+                         if e["t"] <= t_arr and e.get("type") in ("refs", "digest")]
+                via = g_evs[-1]["type"] if g_evs else "unknown"
+                append_csv(arrivals_out, {
+                    "seed": seed, "n": n, "mode": mode,
+                    "fanout": fanout if gossip else n - 1,
+                    "antientropy_s": ae, "peer": i,
+                    "arrival_s": round(dt, 4), "via": via,
+                })
         fetches = sum(1 for i in range(n) for e in cl.events(i, "fetch", t0)
                       if e["t"] <= t_last and not e["up_to_date"])
         git_bytes, gossip_bytes = cl.git_bytes(t0, t_last), cl.gossip_bytes(t0, t_last)
@@ -99,12 +111,13 @@ def main():
     ap.add_argument("--fanout", type=int, nargs="+", default=[2, 3])
     ap.add_argument("--antientropy", type=float, default=10.0)
     ap.add_argument("--out", default=str(RESULTS / "exp3_gossip_scaling.csv"))
+    ap.add_argument("--arrivals-out", default=str(RESULTS / "exp3_arrivals.csv"))
     a = ap.parse_args()
     for s in a.seeds:
         for n in a.n:
             configs = [("seed-only", 0)] + [("gossip", f) for f in a.fanout]
             for mode, f in configs:
-                row = run(s, n, mode, f, a.antientropy)
+                row = run(s, n, mode, f, a.antientropy, arrivals_out=a.arrivals_out)
                 append_csv(a.out, row)
                 print(row, flush=True)
 

@@ -1,18 +1,24 @@
-"""R-EXP-5: security checks (forged, tampered, rolled-back, non-maintainer).
+"""R-EXP-7: security matrix (forged, tampered, rolled-back, non-maintainer, replay, truncated).
 
-Verifies that forged, tampered, rolled-back, and non-maintainer updates are
-rejected and leave the follower's repository and canonical head intact.
+Verifies that forged, tampered, rolled-back, non-maintainer, replayed gossip,
+and truncated pack updates are rejected and leave the follower's repository and
+canonical head intact (with `git fsck --full` clean).
 
-Usage: python -m experiments.exp5_security --seeds 0 1 2 3 4
+Usage: python -m experiments.exp7_security --seeds 0 1 2 3 4
 """
 
 import argparse
+import asyncio
 import random
 import shutil
+import socket
+import threading
 import time
 
 from gitweave import canonical, gitutil, sigrefs
 from gitweave.config import Profile
+from gitweave.gossip import messages
+from gitweave.gossip.node import Node
 from gitweave.metrics.timing import append_csv
 from gitweave.policy import Policy
 from gitweave.replication.fetch import Fetcher, sync_with_peer
@@ -35,13 +41,13 @@ def _setup_pair(d, seed: int, history: int, scope: str = "all"):
     bob = _new_profile(d / "bob")
     wd = d / "work-alice"
     make_history(wd, history, rng)
-    rid = init_repo(alice, wd, "exp5")
+    rid = init_repo(alice, wd, "exp7")
     Policy(bob.policy_path).add(rid, scope=scope)
     return alice, bob, wd, rid, rng
 
 
 def _run_attack(seed: int, attack: str, history: int) -> dict:
-    d = SCRATCH / "exp5" / run_id(seed, a=attack, h=history)
+    d = SCRATCH / "exp7" / run_id(seed, a=attack, h=history)
     if d.exists():
         shutil.rmtree(d)
 
@@ -116,13 +122,64 @@ def _run_attack(seed: int, attack: str, history: int) -> dict:
             m_wd = d / "work-mallory"
             gitutil.git(None, "clone", "--quiet", str(wd), str(m_wd))
             make_history(m_wd, 1, rng)
-            m_head = gitutil.rev_parse(m_wd, "HEAD")
             gitutil.git(alice_repo.path, "fetch", "--quiet", str(m_wd),
                         f"HEAD:{ns_prefix(m_ident.nid)}refs/heads/main")
             sigrefs.publish(alice_repo, m_ident)
             res = sync_with_peer(bob, fetcher, rid, a_cfg.host, a_cfg.git_port)
             rejected = not res.accepted and bob_repo.sigrefs_oid(m_ident.nid) is None
             expected_sig, expected_canon = base_sig, base_canon
+            wire_bytes = res.bytes_in + res.bytes_out
+
+        elif attack == "gossip_replay":
+            nb = Node(bob)
+            a_ident = alice.identity()
+            clock = messages.Clock()
+            m_old = messages.make(a_ident, clock, "node", {
+                "alias": "old",
+                "addresses": [{"host": a_cfg.host, "gossip_port": a_cfg.gossip_port, "git_port": a_cfg.git_port}],
+            })
+            m_new = messages.make(a_ident, clock, "node", {
+                "alias": "new",
+                "addresses": [{"host": a_cfg.host, "gossip_port": a_cfg.gossip_port, "git_port": a_cfg.git_port}],
+            })
+            async def _replay():
+                await nb.handle(m_new, len(messages.encode(m_new)))
+                r1 = await nb.handle(m_new, len(messages.encode(m_new)))
+                r2 = await nb.handle(m_old, len(messages.encode(m_old)))
+                return r1, r2
+            r1, r2 = asyncio.run(_replay())
+            rejected = (r1 == [] and r2 == [] and nb.peers.get(a_ident.nid).alias == "new")
+            expected_sig, expected_canon = base_sig, base_canon
+            wire_bytes = len(messages.encode(m_old))
+
+        elif attack == "truncated_pack":
+            srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+            srv.bind(("127.0.0.1", 0))
+            srv.listen(4)
+            tport = srv.getsockname()[1]
+
+            def _serve_trunc():
+                try:
+                    conn, _ = srv.accept()
+                    conn.recv(4096)
+                    conn.sendall(b"0050truncated-incomplete-pkt")
+                    conn.close()
+                except OSError:
+                    pass
+
+            th = threading.Thread(target=_serve_trunc, daemon=True)
+            th.start()
+            try:
+                try:
+                    sync_with_peer(bob, fetcher, rid, "127.0.0.1", tport)
+                    rejected = False
+                except gitutil.GitError:
+                    rejected = True
+            finally:
+                srv.close()
+                th.join(timeout=1.0)
+            expected_sig, expected_canon = base_sig, base_canon
+            wire_bytes = 0
 
         else:
             raise ValueError(f"unknown attack: {attack}")
@@ -130,7 +187,14 @@ def _run_attack(seed: int, attack: str, history: int) -> dict:
         elapsed = time.perf_counter() - t0
         ns_intact = bob_repo.sigrefs_oid(a_nid) == expected_sig
         canon_intact = canonical.compute(bob_repo).head == expected_canon
-        intact = ns_intact and canon_intact
+        try:
+            gitutil.git(bob_repo.path, "fsck", "--full")
+            fsck_ok = True
+        except gitutil.GitError:
+            fsck_ok = False
+        intact = ns_intact and canon_intact and fsck_ok
+        if attack in ("forged", "tampered", "rollback"):
+            wire_bytes = res.bytes_in + res.bytes_out
     finally:
         fetcher.close()
         daemon.terminate()
@@ -141,8 +205,9 @@ def _run_attack(seed: int, attack: str, history: int) -> dict:
         "attack": attack,
         "rejected": int(rejected),
         "intact": int(intact),
+        "fsck_ok": int(fsck_ok),
         "seconds": round(elapsed, 4),
-        "bytes": res.bytes_in + res.bytes_out,
+        "bytes": wire_bytes,
     }
 
 
@@ -150,9 +215,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
     ap.add_argument("--history", type=int, default=10)
-    ap.add_argument("--out", default=str(RESULTS / "exp5_security.csv"))
+    ap.add_argument("--out", default=str(RESULTS / "exp7_security.csv"))
     a = ap.parse_args()
-    attacks = ("forged", "tampered", "rollback", "non_maintainer")
+    attacks = ("forged", "tampered", "rollback", "non_maintainer", "gossip_replay", "truncated_pack")
     for s in a.seeds:
         for atk in attacks:
             row = _run_attack(s, atk, a.history)

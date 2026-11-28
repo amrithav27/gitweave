@@ -1,0 +1,25 @@
+config,n,via,count,mean,max
+"gossip, fanout 2",4,refs,15,0.3101933333333333,0.5032
+"gossip, fanout 2",8,digest,8,9.2662625,11.4788
+"gossip, fanout 2",8,refs,27,1.0668851851851853,8.0767
+"gossip, fanout 2",16,digest,42,9.802730952380951,20.9122
+"gossip, fanout 2",16,refs,33,2.841993939393939,16.4914
+"gossip, fanout 2",32,digest,111,10.540054954954954,33.1758
+"gossip, fanout 2",32,refs,44,3.566668181818182,11.9604
+"gossip, fanout 2",64,digest,259,10.977533204633204,36.8429
+"gossip, fanout 2",64,refs,56,4.927746428571429,22.356
+"gossip, fanout 3",4,refs,15,0.2958133333333333,0.3757
+"gossip, fanout 3",8,digest,2,8.5143,8.8749
+"gossip, fanout 3",8,refs,33,0.4873272727272728,1.0607
+"gossip, fanout 3",16,digest,25,9.11974,21.2957
+"gossip, fanout 3",16,refs,50,1.316174,9.3882
+"gossip, fanout 3",32,digest,84,8.827215476190476,19.7766
+"gossip, fanout 3",32,refs,71,2.1920323943661972,15.3067
+"gossip, fanout 3",64,digest,241,10.808545228215767,38.0313
+"gossip, fanout 3",64,refs,74,3.876916216216216,17.7714
+seed-only (star),4,refs,15,0.35779333333333335,0.449
+seed-only (star),8,refs,35,0.62258,0.8201
+seed-only (star),16,refs,75,0.9503799999999999,1.0613
+seed-only (star),32,refs,155,1.7965541935483869,2.0604
+seed-only (star),64,digest,64,3.4647234375,4.3552
+seed-only (star),64,refs,251,3.5032211155378485,4.374
