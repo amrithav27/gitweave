@@ -56,7 +56,8 @@ def run(seed: int, n: int, mode: str, fanout: int, ae: float, drop: float = 0.0,
             return st.repo(rid).sigrefs_digest().get(pnid) if st.exists(rid) else None
 
         first = Storage(pub.storage_dir).repo(rid).sigrefs_oid(pnid)
-        assert wait_until(lambda: all(sig(p) == first for p in cl.profiles), timeout=4 * ae + 30), \
+        tout = max(60.0, 4 * ae + n)
+        assert wait_until(lambda: all(sig(p) == first for p in cl.profiles), timeout=tout), \
             "initial replication failed"
         time.sleep(0.5)     # let in-flight announcements settle
 
@@ -65,7 +66,7 @@ def run(seed: int, n: int, mode: str, fanout: int, ae: float, drop: float = 0.0,
         target = Storage(pub.storage_dir).repo(rid).sigrefs_oid(pnid)
         t0 = time.time()
         cl.ctl(PUB, {"cmd": "announce", "rid": rid})
-        t_end = wait_until(lambda: all(sig(p) == target for p in cl.profiles), timeout=4 * ae + 30)
+        t_end = wait_until(lambda: all(sig(p) == target for p in cl.profiles), timeout=tout)
         assert t_end, "did not converge"
         time.sleep(0.2)     # let fetch events be flushed
 
@@ -94,7 +95,7 @@ def run(seed: int, n: int, mode: str, fanout: int, ae: float, drop: float = 0.0,
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
-    ap.add_argument("--n", type=int, nargs="+", default=[4, 8, 16])
+    ap.add_argument("--n", type=int, nargs="+", default=[4, 8, 16, 32, 64])
     ap.add_argument("--fanout", type=int, nargs="+", default=[2, 3])
     ap.add_argument("--antientropy", type=float, default=10.0)
     ap.add_argument("--out", default=str(RESULTS / "exp3_gossip_scaling.csv"))

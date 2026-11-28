@@ -8,7 +8,7 @@ from gitweave.workcopy import init_repo
 from tests.conftest import commit
 
 
-def setup(make_profile, make_workdir):
+def _setup(make_profile, make_workdir):
     p = make_profile("alice")
     wd = make_workdir("alice")
     commit(wd, "a.txt", "1")
@@ -17,7 +17,7 @@ def setup(make_profile, make_workdir):
 
 
 def test_publish_lists_namespace_and_verifies(make_profile, make_workdir):
-    p, wd, repo = setup(make_profile, make_workdir)
+    p, wd, repo = _setup(make_profile, make_workdir)
     ident = p.identity()
     oid = repo.sigrefs_oid(ident.nid)
     rec = sigrefs.verify_record(repo, ident.nid, oid)
@@ -29,7 +29,7 @@ def test_publish_lists_namespace_and_verifies(make_profile, make_workdir):
 
 
 def test_new_record_chains_to_parent(make_profile, make_workdir):
-    p, wd, repo = setup(make_profile, make_workdir)
+    p, wd, repo = _setup(make_profile, make_workdir)
     ident = p.identity()
     first = repo.sigrefs_oid(ident.nid)
     commit(wd, "a.txt", "2")
@@ -39,7 +39,7 @@ def test_new_record_chains_to_parent(make_profile, make_workdir):
 
 
 def test_wrong_signer_and_tampered_refs_rejected(make_profile, make_workdir):
-    p, wd, repo = setup(make_profile, make_workdir)
+    p, wd, repo = _setup(make_profile, make_workdir)
     ident = p.identity()
     oid = repo.sigrefs_oid(ident.nid)
     other = make_profile("mallory").identity()
@@ -58,7 +58,7 @@ def test_wrong_signer_and_tampered_refs_rejected(make_profile, make_workdir):
 
 def test_reparented_record_rejected(make_profile, make_workdir):
     """A relay cannot attach an old signed refs blob to a new parent."""
-    p, wd, repo = setup(make_profile, make_workdir)
+    p, wd, repo = _setup(make_profile, make_workdir)
     ident = p.identity()
     first = repo.sigrefs_oid(ident.nid)
     commit(wd, "a.txt", "2")

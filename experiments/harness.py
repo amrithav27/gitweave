@@ -25,10 +25,27 @@ SCRATCH = ROOT / "scratch"
 RESULTS = ROOT / "results"
 
 
+_USED_PORTS: set[int] = set()
+
+
 def free_port() -> int:
+    # Prefer ports below Linux's ephemeral range (32768-60999) so outbound
+    # client sockets from earlier peers don't collide with later peers' binds.
+    for port in range(15000, 32000):
+        if port in _USED_PORTS:
+            continue
+        with socket.socket() as s:
+            try:
+                s.bind(("127.0.0.1", port))
+            except OSError:
+                continue
+            _USED_PORTS.add(port)
+            return port
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
-        return s.getsockname()[1]
+        port = s.getsockname()[1]
+        _USED_PORTS.add(port)
+        return port
 
 
 def wait_until(pred, timeout=60.0, interval=0.02) -> float | None:

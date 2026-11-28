@@ -124,6 +124,8 @@ def exp3():
     axes[1].set_ylabel("KiB")
     for ax in axes:
         ax.set_xlabel("peers (N)")
+        ax.set_xscale("log", base=2)
+        ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{int(v)}"))
         ax.set_xticks(sorted(s["n"].unique()))
     axes[0].legend()
     fig.savefig(FIGS / "exp3_gossip_scaling.png")
@@ -151,9 +153,66 @@ def exp4():
     plt.close(fig)
 
 
+def exp5():
+    df = load("exp5_security")
+    if df is None:
+        return
+    s = summarize(df, ["attack"], ["rejected", "intact", "seconds", "bytes"])
+    s.to_csv(RESULTS / "summary_exp5.csv", index=False)
+    order = ["forged", "tampered", "rollback", "non_maintainer"]
+    labels = ["Forged\nsig", "Tampered\nrefs", "Rollback\nrecord", "Non-\nmaintainer"]
+    s = s.set_index("attack").reindex([a for a in order if a in set(s["attack"])]).reset_index()
+    fig, axes = plt.subplots(1, 2, figsize=(9, 3.4))
+    xs = range(len(s))
+    w = 0.36
+    axes[0].bar([i - w / 2 for i in xs], s["rejected_mean"] * 100, w, color=C[0], label="rejected (%)")
+    axes[0].bar([i + w / 2 for i in xs], s["intact_mean"] * 100, w, color=C[2], label="repo intact (%)")
+    axes[0].set_ylim(0, 115)
+    axes[0].set_ylabel("percent")
+    axes[0].set_title("Security checks: rejection & integrity", loc="left", color=INK)
+    axes[0].legend()
+
+    axes[1].bar(xs, s["seconds_mean"] * 1000, yerr=s["seconds_std"] * 1000,
+                color=C[1], ecolor=INK, capsize=3, width=0.5)
+    axes[1].set_ylabel("milliseconds")
+    axes[1].set_title(f"Verification & rejection time (n={int(s['n_runs'].iloc[0])})", loc="left", color=INK)
+    for ax in axes:
+        ax.set_xticks(list(xs), labels[:len(s)])
+    fig.savefig(FIGS / "exp5_security.png")
+    plt.close(fig)
+
+
+def exp6():
+    df = load("exp6_multinode")
+    if df is None:
+        return
+    cols = ["detect_s", "merge_conv_s", "ff_conv_s", "restart_s",
+            "detect_git_bytes", "detect_gossip_bytes", "merge_git_bytes", "merge_gossip_bytes"]
+    s = summarize(df, ["conflict", "nodes", "history", "k"], cols)
+    s.to_csv(RESULTS / "summary_exp6.csv", index=False)
+    phases = [("detect_s", "heal → divergence\nseen by all"),
+              ("merge_conv_s", "merge → canonical\nat all nodes"),
+              ("ff_conv_s", "fast-forward →\nat all nodes")]
+    fig, ax = plt.subplots(figsize=(6, 3.2))
+    width = 0.38
+    for j, conflict in enumerate(sorted(s["conflict"].unique())):
+        row = s[s["conflict"] == conflict].iloc[0]
+        xs = [i + (j - 0.5) * width for i in range(len(phases))]
+        ax.bar(xs, [row[f"{p}_mean"] for p, _ in phases], width * 0.92,
+               yerr=[row[f"{p}_std"] for p, _ in phases], color=C[j], ecolor=INK,
+               capsize=3, label=("conflicting edits" if conflict else "disjoint edits")
+               + f" (n={int(row['n_runs'])})")
+    ax.set_xticks(range(len(phases)), [l for _, l in phases])
+    ax.set_ylabel("seconds")
+    ax.set_title("Multi-node divergence & reconciliation (4 SLURM nodes)", loc="left", color=INK)
+    ax.legend()
+    fig.savefig(FIGS / "exp6_multinode.png")
+    plt.close(fig)
+
+
 def main():
     FIGS.mkdir(exist_ok=True)
-    for f in (exp1, exp2, exp3, exp4):
+    for f in (exp1, exp2, exp3, exp4, exp5, exp6):
         f()
     print("wrote", sorted(p.name for p in FIGS.glob("*.png")))
 

@@ -56,25 +56,27 @@ python -m experiments.exp1_divergence             # R-EXP-1 (add --conflict for 
 python -m experiments.exp2_incremental            # R-EXP-2
 python -m experiments.exp3_gossip_scaling         # R-EXP-3
 python -m experiments.exp4_antientropy            # R-EXP-4
+python -m experiments.exp5_security               # R-EXP-5
+sbatch run_rce.sh                                 # R-EXP-1..6 on SLURM (exp6 across 4 nodes)
 python -m experiments.plot                        # summaries -> results/, figures -> figures/
 python -m experiments.demo                        # step-by-step live demo with web UI
 ```
 
 Each experiment runs seeds 0-4 by default and appends one CSV row per run to
 `results/`. Delete a CSV before re-running a configuration, otherwise rows are
-duplicated. All peers run on one machine over localhost, so times measure
-protocol work, not network latency.
+duplicated. Experiments 1-5 run on one machine over localhost; `exp6_multinode`
+runs across 4 SLURM nodes.
 
 ## Layout
 
 ```
 gitweave/            identity, project (identity doc), storage, sigrefs, canonical,
                      policy, workcopy, cli
-  replication/       git daemon serving; compare-fetch-verify-promote
+  replication/       git daemon / upload-pack serving; compare-fetch-verify-promote
   gossip/            messages, peer table, node, anti-entropy
   metrics/           counting proxy, event log
   web/               gw web: JSON API + static page
-experiments/         harness + exp1-4 + plot + demo
+experiments/         harness + exp1-6 + plot + demo
 tests/               pytest
-docs/                REQUIREMENTS.md, design.md
+REPORT.md            final report and results summary
 ```
