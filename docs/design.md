@@ -1,3 +1,12 @@
+Remaining work: extend security tests to replayed gossip, non-delegate canonical updates, truncated packs and git fsck after synchronisation; run the two-host and cluster experiments; and address two known limits, namely that the identity document is fixed at creation and that a delegate can currently rewrite their own history. Key revocation and transport encryption are out of scope.
+Changes I made to your draft, for your reference:
+Section 4 said no cluster is needed, which contradicts the course's RCE allocation. It now justifies RCE with two concrete needs.
+ The expected results had no numbers and implied gossip scales better. I replaced them with your measured results and reported the gossip finding as it came out.
+ I removed the closing claim that the results show the approach is practical, since five seeds on localhost does not support it.
+ I removed the "next phase" sentence from the description and the conflicting-edit variant, which was not in your earlier results. Add it back if you have actually planned it.
+ The title uses lowercase gitweave to match your CLI and earlier text. Capitalise it if you prefer.
+
+
 # Design notes
 
 Decision log. Each entry gives the decision, what we compared it against, and why. "Radicle" means the design follows the Radicle protocol guide (radicle.dev/guides/protocol, read 2026-10-10). "Ours" means we chose it ourselves.
@@ -70,4 +79,4 @@ Decision log. Each entry gives the decision, what we compared it against, and wh
 | D32 | No fast-forward guard on the canonical branch; divergence is reported instead | Refuse to move canonical unless the new head descends from the old one (earlier draft, FR-12) | A guard with no override can wedge canonical for good after a legitimate rewrite. The delegate set already decides who may move it; sigrefs chain stops record rollback (R-REP-5). Cost: a delegate can rewrite history and canonical follows. | Ours (limitation) |
 | D33 | `gw push` publishes; merging is plain `git merge` in a working copy, then `gw push`. No `gw merge` | A `gw merge` command wrapping Git | Git already does 3-way merge and conflict resolution (D17); a wrapper would add code and no capability. | Ours |
 | D34 | Python ≥ 3.12, Git ≥ 2.40 | Python 3.10+, Git 2.30+ (earlier draft) | Declared floors match `pyproject.toml`; only 3.12.13 / Git 2.43.0 were run, so lower bounds would be unverified claims. | Ours |
-| D35 | Experiments run on a laptop over localhost; no cluster, no GPU | SLURM peers on the IIIT cluster (earlier draft) | 16 peers fit on one laptop. The cluster is only worth it for a 32–50 peer run, which has not been done. | Ours |
+| D35 | Experiments so far run on a laptop over localhost. Planned: multi-node runs and a 32–50 peer gossip run on the IIIT RCE SLURM cluster. No GPU either way. | Laptop only | 16 peers fit on one laptop, but localhost has no real network and 32–50 peers do not fit comfortably. RCE access is available; cluster runs are planned, not yet done, and node-to-node connectivity is unchecked. | Ours |
