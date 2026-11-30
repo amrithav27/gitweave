@@ -173,6 +173,17 @@ def cmd_web(p: Profile, a):
     serve(p, a.host, a.port)
 
 
+def cmd_lab(p: Profile, a):
+    from .web.lab import ROOT, LabError, serve_lab
+    try:
+        serve_lab(Path(a.dir) if a.dir else ROOT / "scratch" / "lab", a.host, a.port)
+    except OSError as e:
+        sys.exit(f"error: cannot listen on {a.host}:{a.port} ({e.strerror}); "
+                 f"is another gw lab running? try --port")
+    except LabError as e:
+        sys.exit(f"error: {e}")
+
+
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="gw", description="peer-to-peer Git replication")
     ap.add_argument("--home", help="profile directory (default $GW_HOME or ~/.gitweave/default)")
@@ -239,13 +250,19 @@ def build_parser() -> argparse.ArgumentParser:
     x.add_argument("--host", default="127.0.0.1")
     x.add_argument("--port", type=int, default=8080)
     x.set_defaults(fn=cmd_web)
+
+    x = sub.add_parser("lab", help="local sandbox of peers + experiment runner in the browser")
+    x.add_argument("--host", default="127.0.0.1")
+    x.add_argument("--port", type=int, default=8090)
+    x.add_argument("--dir", help="sandbox directory (default scratch/lab in the repo)")
+    x.set_defaults(fn=cmd_lab)
     return ap
 
 
 def main(argv=None):
     a = build_parser().parse_args(argv)
     p = Profile(a.home)
-    if a.fn is not cmd_id_init and not p.exists():
+    if a.fn not in (cmd_id_init, cmd_lab) and not p.exists():
         sys.exit(f"no identity at {p.home}; run `gw id init` first")
     try:
         a.fn(p, a)

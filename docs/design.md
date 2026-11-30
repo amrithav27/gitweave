@@ -1,12 +1,3 @@
-Remaining work: extend security tests to replayed gossip, non-delegate canonical updates, truncated packs and git fsck after synchronisation; run the two-host and cluster experiments; and address two known limits, namely that the identity document is fixed at creation and that a delegate can currently rewrite their own history. Key revocation and transport encryption are out of scope.
-Changes I made to your draft, for your reference:
-Section 4 said no cluster is needed, which contradicts the course's RCE allocation. It now justifies RCE with two concrete needs.
- The expected results had no numbers and implied gossip scales better. I replaced them with your measured results and reported the gossip finding as it came out.
- I removed the closing claim that the results show the approach is practical, since five seeds on localhost does not support it.
- I removed the "next phase" sentence from the description and the conflicting-edit variant, which was not in your earlier results. Add it back if you have actually planned it.
- The title uses lowercase gitweave to match your CLI and earlier text. Capitalise it if you prefer.
-
-
 # Design notes
 
 Decision log. Each entry gives the decision, what we compared it against, and why. "Radicle" means the design follows the Radicle protocol guide (radicle.dev/guides/protocol, read 2026-10-10). "Ours" means we chose it ourselves.

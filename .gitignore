@@ -5,3 +5,4 @@ __pycache__/
 /scratch/
 /results/raw/
 *.egg-info/
+/docs/overleaf/

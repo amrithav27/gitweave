@@ -81,6 +81,10 @@ def main():
         gitutil.git(wd_a, "merge", "--quiet", "--no-edit", f"{remote_name(cl.nid(1))}/main")
         push(alice, wd_a)
         cl.ctl(0, {"cmd": "announce", "rid": rid})
+        # Bob can only fast-forward once his node has fetched alice's merge.
+        a_sig = Storage(alice.storage_dir).repo(rid).sigrefs_oid(cl.nid(0))
+        wait_until(lambda: Storage(bob.storage_dir).repo(rid).sigrefs_digest().get(cl.nid(0)) == a_sig,
+                   timeout=30)
         print("4. alice merged and announced.")
         if a.stop_at == "merged":
             return _hold(srv)

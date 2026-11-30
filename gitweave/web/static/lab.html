@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>gitweave lab</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <h1>gitweave <span class="lab-tag">lab</span></h1>
+      <p class="subtitle">A peer-to-peer Git network running on this machine. Every peer is a real
+        <code>gw node</code> process with its own key, storage, gossip port and git daemon.</p>
+      <nav class="pills">
+        <a class="pill nav c1" href="#demo">① Guided demo</a>
+        <a class="pill nav c2" href="#playground">② Playground</a>
+        <a class="pill nav c3" href="#experiments">③ Experiments</a>
+        <a class="pill nav c4" href="#activity">④ Activity</a>
+      </nav>
+      <div id="summary" class="summary"></div>
+    </header>
+
+    <section id="flow">
+      <h2>What happens to a commit</h2>
+      <ol class="flow">
+        <li style="--c:#3E7CB1"><b>Commit</b><span>in your working copy, like normal Git</span></li>
+        <li style="--c:#8E6CC0"><b>Push</b><span>copy branches into your namespace and sign a <i>sigrefs</i> record</span></li>
+        <li style="--c:#E07A3F"><b>Announce</b><span>gossip the new record to <i>fanout</i> peers that follow the repo</span></li>
+        <li style="--c:#2A9D9F"><b>Fetch &amp; verify</b><span>pull only missing objects; check signature, no rollback, all objects present</span></li>
+        <li style="--c:#3BA272"><b>Canonical</b><span>newest commit that ≥ <i>threshold</i> delegates have; never written by hand</span></li>
+      </ol>
+    </section>
+
+    <section id="demo">
+      <h2>① Guided demo: divergence and reconciliation</h2>
+      <p class="note">Runs the R-EXP-1 story one step at a time on real peers. Watch the network,
+        the repository table and the commit graph in ② change after each step.</p>
+      <div class="toolbar">
+        <button id="demo-next" class="btn primary" type="button">Run step 1</button>
+        <button id="demo-all" class="btn" type="button">Run to the end</button>
+        <button id="demo-restart" class="btn" type="button">Restart</button>
+        <label class="check"><input type="checkbox" id="demo-conflict"> make the edits conflict
+          (you resolve it by hand)</label>
+      </div>
+      <ol id="steps" class="steps"></ol>
+      <p id="demo-msg" class="msg"></p>
+    </section>
+
+    <section id="playground">
+      <h2>② Playground</h2>
+      <p class="note">Click a peer to act as it. Lines are live gossip connections; a coloured
+        arrow flashes when one peer fetches from another.</p>
+      <div class="toolbar">
+        <button id="add-peer" class="btn primary" type="button">+ Add peer</button>
+        <button id="reset" class="btn danger" type="button">Reset sandbox</button>
+        <span id="pg-msg" class="msg inline"></span>
+      </div>
+      <div id="topology" class="topology"></div>
+      <div id="peer-cards" class="peer-cards"></div>
+      <div id="panel"></div>
+
+      <h3 class="sub">Repository state</h3>
+      <div id="repo-banner" class="banner"></div>
+      <p class="note">Same colour = same commit. Each row is what that peer has verified
+        locally; peers only see each other's work after fetching it.</p>
+      <div class="table-wrap"><table id="matrix"></table></div>
+
+      <h3 class="sub">Commit graph <span id="graph-who" class="dim"></span></h3>
+      <div id="graph" class="graph"></div>
+    </section>
+
+    <section id="experiments">
+      <h2>③ Experiments</h2>
+      <p class="note">Each card runs the same script as the report, with smaller defaults so it
+        finishes quickly. Output goes to <code>scratch/lab/results/</code>, never to
+        <code>results/</code>. One seed is a smoke test, not a result: use seeds
+        <code>0 1 2 3 4</code> for numbers you would report.</p>
+      <div id="exp-list"></div>
+    </section>
+
+    <section id="activity">
+      <h2>④ Activity</h2>
+      <ul id="feed" class="feed"></ul>
+    </section>
+
+    <footer>Served by <code>gw lab</code> on 127.0.0.1. Sandbox peers live in
+      <code>scratch/lab/peers/</code> and stop when the lab stops.</footer>
+  </main>
+  <script src="lab.js"></script>
+</body>
+</html>
