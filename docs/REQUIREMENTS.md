@@ -1,4 +1,4 @@
-# gitweave — Software Requirements Specification
+# Radicle-Inspired Peer-to-Peer Code Collaboration (gitweave) — Software Requirements Specification
 
 The single spec for the project. Where that draft and the code disagreed, the choice is recorded in [design.md](design.md) D31–D35. Implementation status is tracked in [Status.md](Status.md).
 

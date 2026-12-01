@@ -1,4 +1,4 @@
-# gitweave — Implementation Status
+# Radicle-Inspired Peer-to-Peer Code Collaboration (gitweave) — Implementation Status
 
 Status checked on 2026-11-28 against the current repository (`pytest`: 34 passed; 5-seed experiment results in `results/`). See [REQUIREMENTS.md](REQUIREMENTS.md) for requirement definitions.
 

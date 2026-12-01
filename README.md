@@ -1,5 +1,6 @@
-# gitweave
-A Decentralized Peer-to-Peer Git Collaboration and Replication System
+# Radicle-Inspired Peer-to-Peer Code Collaboration
+
+**gitweave**: a decentralized peer-to-peer Git collaboration and replication system.
 
 Radicle-style replication built on Git's own object store and transport:
 Ed25519 peer identities (`did:key`), per-peer namespaces with signed refs,

@@ -1,7 +1,7 @@
 [project]
 name = "gitweave"
 version = "0.1.0"
-description = "A Decentralized Peer-to-Peer Git Collaboration and Replication System"
+description = "Radicle-Inspired Peer-to-Peer Code Collaboration: decentralized peer-to-peer Git replication (gitweave)"
 requires-python = ">=3.12"
 dependencies = ["cryptography"]
 

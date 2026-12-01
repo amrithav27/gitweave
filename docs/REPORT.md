@@ -1,4 +1,4 @@
-# gitweave — Final Project Report
+# Radicle-Inspired Peer-to-Peer Code Collaboration (gitweave) — Final Project Report
 
 **Team 39:** Amritha Vinod (2023101075), Korlapati Keerthana (2023101121)
 
